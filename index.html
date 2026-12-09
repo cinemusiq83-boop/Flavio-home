@@ -11349,7 +11349,7 @@ function loadMedia(frame,src,isEmbed){
     // (vidzy.org/embed-xxxxxxxxxxxx.html), on le reconstruit automatiquement
     // à partir de l'identifiant présent dans l'URL.
     const vidzyMatch = src && src.match(/vidzy\.org\/(?:embed-)?([a-zA-Z0-9]+)(?:\.html)?/i);
-    if (vidzyMatch && !/\/embed-/i.test(src) && !/vidzy\.org\/serie\//i.test(src)) {
+    if (vidzyMatch && !/\/embed-/i.test(src) && !/vidzy\.org\/(?:serie|movie)\//i.test(src)) {
       src = `https://vidzy.org/embed-${vidzyMatch[1]}.html`;
     }
     // sandbox bloque les popups, popunders et redirections de la page entière
