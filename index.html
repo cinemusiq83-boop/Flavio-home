@@ -252,6 +252,11 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
 .cat-track::-webkit-scrollbar { display:none; }
 .cat-tile { flex:0 0 auto; width:160px; height:110px; border-radius:8px; overflow:hidden; cursor:pointer; scroll-snap-align:start; background:#14141f; border:1px solid rgba(255,255,255,0.08); transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease; -webkit-tap-highlight-color:transparent; }
 .cat-tile img { width:100%; height:100%; object-fit:cover; display:block; user-select:none; }
+.cat-tile-hit { background:#000; }
+.cat-tile-hit img { object-fit:contain; }
+.hit-tiles { display:flex; flex-wrap:wrap; gap:22px; padding:6px 2px 14px; }
+.hit-tiles .a80-tile { width:340px; max-width:100%; }
+@media(max-width:768px){ .hit-tiles { gap:14px; } .hit-tiles .a80-tile { width:calc(50% - 7px); } }
 .cat-tile:hover { transform:scale(1.05); border-color:var(--gold); box-shadow:0 10px 28px rgba(0,0,0,0.55); }
 .cat-arrow { position:absolute; top:50%; transform:translateY(-50%); z-index:3; width:42px; height:42px; border-radius:50%; border:1px solid rgba(255,255,255,0.18); background:rgba(10,10,16,0.75); backdrop-filter:blur(8px); color:var(--text); font-size:1.5rem; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:background .2s, opacity .2s; }
 .cat-arrow:hover { background:rgba(201,168,76,0.3); }
@@ -2042,6 +2047,7 @@ body.tv-mode .player-overlay.open .mobile-ep-ui { display:none !important; }
         <div class="cat-tile" onclick="openCategory('docs')" role="button" aria-label="Documentaires"><img src="https://thumb.canalplus.pro/bran/unsafe/274x206/filters:quality(80)/image/02/1/documentaire.68021.jpg" alt="Documentaires" loading="lazy" draggable="false"></div>
         <div class="cat-tile" onclick="openCategory('info')" role="button" aria-label="Info"><img src="https://thumb.canalplus.pro/bran/unsafe/274x206/filters:quality(80)/image/02/5/info.68025.jpg" alt="Info" loading="lazy" draggable="false"></div>
         <div class="cat-tile" onclick="openCategory('musique')" role="button" aria-label="Musique"><img src="https://thumb.canalplus.pro/bran/unsafe/274x206/filters:quality(80)/image/02/6/musique.68026.jpg" alt="Musique" loading="lazy" draggable="false"></div>
+        <div class="cat-tile cat-tile-hit" onclick="openCategory('hitchansontv')" role="button" aria-label="Hit Chanson TV"><img src="https://storage.e.jimdo.com/cdn-cgi/image/quality=85%2Cfit=scale-down%2Cformat=auto%2Ctrim=0;0;0;0%2Cwidth=1440%2Cheight=810/image/556444013/5f897c99-32fa-4cc4-8b6d-c51bbe3f72f2.webp" alt="Hit Chanson TV" loading="lazy" draggable="false"></div>
         <div class="cat-tile" onclick="clickPlatform(document.getElementById('platform-annees80'))" role="button" aria-label="Années 80"><img src="https://thumb.canalplus.pro/bran/unsafe/274x206/filters:quality(80)/image/6aec9c73d088d/uploads/media/TUILES_4x3_1440x1080_80.jpg" alt="Années 80" loading="lazy" draggable="false"></div>
       </div>
       <button class="cat-arrow cat-next" onclick="catScroll(1)" aria-label="Suivant">›</button>
@@ -13643,6 +13649,9 @@ function render80sHome(area){
   const radioSec = buildLiveSection('Radios Nostalgie Années 80',
     c => c.cat === 'Radio' && /nostalgie/i.test(c.name) && /80/.test(c.name));
   if (radioSec) area.appendChild(radioSec);
+
+  // 5. Chaînes de télé (Hit Chanson TV 80-90)
+  a80Tiles(area, 'Chaînes de télé', [HIT_CHANSON_TV[1]], t => window.open(t.url, '_blank', 'noopener'));
 }
 
 function render80sList(area, title, items){
@@ -13810,8 +13819,14 @@ const CATEGORIES = {
   jeunesse: {label:'Jeunesse',      genres:['Disney','Pixar','Animation','Famille'], channels:['Jeunesse']},
   docs:     {label:'Documentaires', genres:['Histoire','Documentaire'], ids:[1041,1042,824], channels:['Docs']}, // 1041 Bad 25 · 1042 Off The Wall · 824 Thriller 40
   info:     {label:'Info',          genres:[],     channels:['Info']},
-  musique:  {label:'Musique',       genres:['Musique'], channels:['Musique'], radio:true}
+  musique:  {label:'Musique',       genres:['Musique'], channels:['Musique'], radio:true},
+  hitchansontv: {label:'Hit Chanson TV', channels:[], hitTV:true}
 };
+// ── Hit Chanson TV ──
+const HIT_CHANSON_TV = [
+  {label:'Hit Chanson TV',       img:'https://storage.e.jimdo.com/cdn-cgi/image/quality=85%2Cfit=scale-down%2Cformat=auto%2Ctrim=0;0;0;0%2Cwidth=1440%2Cheight=810/image/556444013/5f897c99-32fa-4cc4-8b6d-c51bbe3f72f2.webp', url:'https://cinemusiq83-boop.github.io/Hit-Chanson-TV/'},
+  {label:'Hit Chanson TV 80-90', img:'https://storage.e.jimdo.com/cdn-cgi/image/quality=85%2Cfit=scale-down%2Cformat=auto%2Ctrim=0;0;0;0%2Cwidth=1024%2Cheight=568/image/556444012/aa8f0cf9-a801-4b4f-97da-4390d47f167e.jpg', url:'https://cinemusiq83-boop.github.io/Hit-Chanson-TV-80-90/'}
+];
 function catScroll(dir){
   const t=document.getElementById('catTrack'); if(!t) return;
   t.scrollBy({left:dir*Math.max(300,t.clientWidth*0.8),behavior:'smooth'});
@@ -13857,6 +13872,20 @@ function renderCategory(key){
   const cfg=CATEGORIES[key]; if(!cfg) return;
   const el=document.getElementById('catalogEl');
   el.innerHTML=`<div class="cat-page-header"><button class="cat-back" onclick="catBackHome()" aria-label="Retour">←</button><div class="cat-page-title">${cfg.label}</div></div>`;
+  // Page spéciale Hit Chanson TV : deux images cliquables vers des sites externes
+  if(cfg.hitTV){
+    const sec=document.createElement('div'); sec.className='catalog-section';
+    sec.innerHTML='<div class="section-header"><div class="section-title">Hit Chanson TV</div><div class="section-line"></div></div>';
+    const row=document.createElement('div'); row.className='hit-tiles';
+    HIT_CHANSON_TV.forEach(t=>{
+      const d=document.createElement('div'); d.className='a80-tile';
+      d.innerHTML='<img src="'+t.img+'" alt="'+t.label+'" loading="lazy" onerror="this.style.opacity=\'.25\'"><div class="a80-tile-name">'+t.label+'</div>';
+      d.onclick=()=>window.open(t.url,'_blank','noopener');
+      row.appendChild(d);
+    });
+    sec.appendChild(row); el.appendChild(sec);
+    return;
+  }
   let any=false;
   const addRow=(title,items)=>{
     if(!items.length) return; any=true;
