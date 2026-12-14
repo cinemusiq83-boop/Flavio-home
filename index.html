@@ -7795,6 +7795,7 @@ const tvChannels = [
     ,{id:"177",name:"KTO",cat:"Généralistes",logo:"https://img2.oqee.net/pictures/4534783/wide_generic/h300",src:"http://awmdqyit.sqhsm.com/live/48TNQ17G/US2F8MTN/212.m3u8"}
     ,{id:"180",name:"Europe 2 Pop TV",cat:"Musique",logo:"https://img1.oqee.net/pictures/4415130/wide_generic/h300",src:"http://awmdqyit.sqhsm.com/live/48TNQ17G/US2F8MTN/577.m3u8"}
     ,{id:"181",name:"M6 Music",cat:"Musique",logo:"https://img2.oqee.net/pictures/145449/wide_generic/h300",src:"http://awmdqyit.sqhsm.com/live/48TNQ17G/US2F8MTN/576.m3u8"}
+    ,{id:"182",name:"Nostalgie Tubes",cat:"Musique",hideTV:true,logo:"https://img2.oqee.net/pictures/6895843/wide_generic/h300",src:"https://amg14552-amg14552c1-amgplt1044.playout.now3.amagi.tv/ts-eu-w1-n2/playlist/amg14552-amg14552c1-amgplt1044/playlist.m3u8?APP_BUNDLE=nostalgie.fr&APP_NAME=Nostalgie"}
     ,{id:"183",name:"NRJ Hits",cat:"Musique",logo:"https://img2.oqee.net/pictures/151535/wide_generic/h300",src:"http://awmdqyit.sqhsm.com/live/48TNQ17G/US2F8MTN/578.m3u8"}
     ,{id:"184",name:"Trace Urban",cat:"Musique",logo:"https://img2.oqee.net/pictures/1698171/wide_generic/h300",src:"http://awmdqyit.sqhsm.com/live/48TNQ17G/US2F8MTN/574.m3u8"}
     ,{id:"186",name:"RFM TV",cat:"Musique",logo:"https://img2.oqee.net/pictures/208599/wide_generic/h300",src:"http://awmdqyit.sqhsm.com/live/48TNQ17G/US2F8MTN/601.m3u8"}
@@ -7921,6 +7922,7 @@ const tvChannels = [
 //  Si une chaîne n'a pas d'entrée ici, le logo de la page TV (ch.logo) est utilisé par défaut.
 // ══════════════════════════════════════════
 const tvPlayerLogos = {
+  "Nostalgie Tubes": "https://files.catbox.moe/dpetqk.png",
   "TF1": "https://thumb.canalplus.pro/http/unsafe/202x152/filters:quality(80)/img-hapi.canalplus.pro:80/ServiceImage/ImageID/66746746",
   "Toute l'Histoire": "https://thumb.canalplus.pro/http/unsafe/202x152/filters:quality(80)/img-hapi.canalplus.pro:80/ServiceImage/ImageID/25328988",
   "France 2": "https://thumb.canalplus.pro/http/unsafe/202x152/filters:quality(80)/img-hapi.canalplus.pro:80/ServiceImage/ImageID/67032119",
@@ -11040,7 +11042,7 @@ function renderTV(cat){
   const grid=document.getElementById('tvGrid');
   grid.innerHTML='';
   if(cat==='Tous') grid.appendChild(buildMultiLiveTile());
-  const baseList = tvChannels.filter(c => !(c.name === 'Ligue 1+' || /^Ligue 1\+ \d+$/.test(c.name) || c.name === 'Disney Channel' || c.name === 'National Geographic'));
+  const baseList = tvChannels.filter(c => !(c.hideTV || c.name === 'Ligue 1+' || /^Ligue 1\+ \d+$/.test(c.name) || c.name === 'Disney Channel' || c.name === 'National Geographic'));
   const list=cat==='Tous'?baseList:baseList.filter(c=>c.cat===cat);
 
   if(currentTvTimeTab === 'cesoir') {
@@ -13652,6 +13654,8 @@ function render80sHome(area){
 
   // 5. Chaînes de télé (Hit Chanson TV 80-90)
   a80Tiles(area, 'Chaînes de télé', [HIT_CHANSON_TV[1]], t => window.open(t.url, '_blank', 'noopener'));
+  const nostalgieTv = buildLiveSection('Nostalgie Tubes en direct', c => c.name === 'Nostalgie Tubes');
+  if (nostalgieTv) area.appendChild(nostalgieTv);
 }
 
 function render80sList(area, title, items){
