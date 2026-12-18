@@ -1913,37 +1913,17 @@ body.tv-mode .player-overlay.open .mobile-ep-ui { display:none !important; }
 </style>
 
 <style id="bn-glass-style">
-/* Liquid glass : même style que styles.css (.glass-inner) et scripts.js (ombre de repos) */
+/* Liquid glass : même style que styles.css (.glass-inner) ; mouvement et ombre pilotés par le ressort (LGNAV) */
 body.has-bottom-nav .bn-liquid-blob {
   background: none !important;
   border: 0 !important;
   border-radius: 26px !important;
-  box-shadow:
-    0px 4px 12px rgba(0, 0, 0, 0.15),
-    inset 0px 1.6px 16px rgba(0, 0, 0, 0.09),
-    inset 0px -1.6px 16px rgba(255, 255, 255, 0.12) !important;
-}
-
-/* Déplacement doux sans rebond : la bulle glisse vers le nouvel onglet sans effet de tremblement */
-body.has-bottom-nav .bn-liquid-blob:not(.bn-no-anim) {
-  transition:
-    transform .32s cubic-bezier(.22, 1, .36, 1),
-    width .32s cubic-bezier(.22, 1, .36, 1) !important;
-}
-body.has-bottom-nav .bn-liquid-blob.bn-no-anim {
-  transition: none !important;
-}
-
-/* Au repos la bulle est invisible ; elle n'apparaît que pendant l'appui ou le changement d'onglet */
-body.has-bottom-nav .bn-liquid-blob:not(.bn-liquid-on) {
-  opacity: 0 !important;
+  transform-origin: center center;
   transition: opacity .18s ease !important;
+  will-change: transform, box-shadow;
 }
-body.has-bottom-nav .bn-liquid-blob.bn-liquid-on {
-  opacity: 1 !important;
-  transition: opacity .18s ease, transform .32s cubic-bezier(.22, 1, .36, 1), width .32s cubic-bezier(.22, 1, .36, 1) !important;
-}
-body.has-bottom-nav .bn-liquid-blob.bn-no-anim { transition: none !important; }
+body.has-bottom-nav .bn-liquid-blob:not(.bn-liquid-on) { opacity: 0 !important; }
+body.has-bottom-nav .bn-liquid-blob.bn-liquid-on { opacity: 1 !important; }
 </style>
 </head>
 <body>
@@ -14234,7 +14214,7 @@ function bnSetActive(name){
   document.querySelectorAll('#bottomNavMobile > .bn-item').forEach(b=>b.classList.remove('active'));
   const el = document.querySelector('#bottomNavMobile > .bn-item[data-bn="'+name+'"]');
   if(el) el.classList.add('active');
-  if(el && el !== prev) bnShowBlob(650);   // nouvel onglet choisi → la bulle apparaît, glisse, puis disparaît
+  if(el) bnShowBlob(900);   // onglet choisi → la bulle reste visible pendant le changement de page
   bnMoveLiquidBlob(el); // fonction définie tout en bas du fichier (bloc Liquid Glass)
 }
 function bnGoJoyeuses(){
@@ -14523,20 +14503,10 @@ function bnMoveLiquidBlob(el, snap){
   const pad = 6;
   const x = Math.max(pad, el.offsetLeft + pad);
   const w = el.offsetWidth - pad * 2;
-
   let resized = false;
   if(Math.abs((parseFloat(blob.style.width)||0) - w) > .5){ blob.style.width = w + 'px'; resized = true; }
-
-  clearTimeout(blob._lensTimeout);
-  if(snap || resized || !blob._bnPlaced){   // placement instantané
-    blob.classList.add('bn-no-anim');
-    blob.style.transform = 'translate3d(' + x + 'px,0,0)';
-    void blob.offsetWidth;
-    blob.classList.remove('bn-no-anim');
-    blob._bnPlaced = true;
-    return;
-  }
-  blob.style.transform = 'translate3d(' + x + 'px,0,0)';
+  if(snap || resized || !blob._bnPlaced){ window.LGNAV&&LGNAV.setX(x, 'snap'); blob._bnPlaced = true; }
+  else window.LGNAV&&LGNAV.setX(x, 'glide');
 }
 function bnRepositionLiquidBlob(){
   const active = document.querySelector('#bottomNavMobile > .bn-item.active');
@@ -15532,7 +15502,7 @@ function setMediaSession(){
     const fx = clientX - r.left - nav.clientLeft;
     const w  = st.w || blob.offsetWidth;
     const px = Math.max(PAD, Math.min(nav.clientWidth - PAD - w, fx - w/2));
-    blob.style.transform = 'translate3d('+px+'px,0,0)';
+    window.LGNAV&&LGNAV.setX(px, 'drag');
     // onglet situé sous la bulle
     const cx = px + w/2; let hover = 0, best = Infinity;
     tabs().forEach((it,i)=>{ const d = Math.abs(it.offsetLeft + it.offsetWidth/2 - cx); if(d < best){ best = d; hover = i; } });
@@ -15551,13 +15521,14 @@ function setMediaSession(){
     st.w = blob.offsetWidth;
     st.hover = tabs().indexOf(act);
     clearTimeout(blob._hideT);
-    blob.classList.add('bn-liquid-on');
+    blob.classList.add('bn-liquid-on'); window.LGNAV&&LGNAV.setDragging(true);
     try{ nav.setPointerCapture(st.id); }catch(_){}
     buzz(12);
     follow(st.lastX);
   }
 
   function endDrag(commit){
+    window.LGNAV&&LGNAV.setDragging(false);
     clearTimeout(blob._lensTimeout);
     const list = tabs();
     const target = list[st.hover];
@@ -15574,6 +15545,9 @@ function setMediaSession(){
   nav.addEventListener('pointerdown', e=>{
     if(st) return;
     if(e.pointerType === 'mouse' && e.button !== 0) return;
+    // Liquid glass visible dès l'appui : elle se place sous l'onglet pressé
+    const pressed = e.target.closest('.bn-item');
+    if(pressed){ clearTimeout(blob._hideT); blob.classList.add('bn-liquid-on'); bnMoveLiquidBlob(pressed, true); }
     const it = e.target.closest('.bn-item');
     if(!it || !it.classList.contains('active')) return;   // on part de la page où l'on se trouve
     st = { id:e.pointerId, x0:e.clientX, y0:e.clientY, lastX:e.clientX, active:false, hover:-1, w:0 };
@@ -15590,7 +15564,7 @@ function setMediaSession(){
     follow(e.clientX);
   });
   const finish = (e, commit)=>{
-    if(!st || e.pointerId !== st.id) return;
+    if(!st || e.pointerId !== st.id){ if(!st) bnShowBlob(450); return; }
     clearTimeout(st.timer);
     const s = st; st = null;
     if(s.active){ st = s; endDrag(commit); st = null; try{ nav.releasePointerCapture(s.id); }catch(_){} }
@@ -16124,6 +16098,7 @@ function imageDataToDataURL(imageData) {
       '<feComposite in="spec" in2="SourceAlpha" operator="in" result="specIn"/>' +
       '<feBlend in="refr" in2="specIn" mode="screen"/>';
     defs.appendChild(f);
+    el._lgDisp = f.querySelector('feDisplacementMap'); el._lgMax = maxD;
     return id;
   }
 
@@ -16153,6 +16128,107 @@ function imageDataToDataURL(imageData) {
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
+})();
+</script>
+
+<script>
+/* Liquid glass : mêmes ressorts et mêmes valeurs que scripts.js (repos / glissement), sans durée fixe */
+(function(){
+  const blob = document.getElementById('bnLiquidBlob');
+  if(!blob) return;
+  class Spring {
+    constructor(value, stiffness = 300, damping = 20) {
+      this.value = value; this.target = value; this.velocity = 0;
+      this.stiffness = stiffness; this.damping = damping;
+    }
+    setTarget(target) { this.target = target; }
+    update(dt) {
+      const force = (this.target - this.value) * this.stiffness;
+      const dampingForce = this.velocity * this.damping;
+      this.velocity += (force - dampingForce) * dt;
+      this.value += this.velocity * dt;
+      return this.value;
+    }
+    isSettled() {
+      return Math.abs(this.target - this.value) < 0.001 && Math.abs(this.velocity) < 0.001;
+    }
+  }
+  const S = {
+    x: new Spring(0, 400, 30),
+    scale: new Spring(0.85, 400, 25),
+    sx: new Spring(1, 400, 30), sy: new Spring(1, 400, 30),
+    ox: new Spring(0, 400, 30), oy: new Spring(4, 400, 30),
+    bl: new Spring(12, 400, 30), al: new Spring(0.15, 300, 25),
+    bo: new Spring(0.8, 300, 18)
+  };
+  const REFRACTION_SCALE = 1.5;     // state.refractionScale de scripts.js
+  const DT = 1 / 60;                // pas fixe, comme scripts.js
+  let dragging = false, raf = null, lastInstantX = null, lastInstantT = 0;
+
+  function setTargets() {
+    if (dragging) {
+      S.scale.setTarget(1.0);
+      S.ox.setTarget(4); S.oy.setTarget(16); S.bl.setTarget(24); S.al.setTarget(0.22);
+      S.bo.setTarget(1.0);
+    } else {
+      S.scale.setTarget(0.85);
+      S.ox.setTarget(0); S.oy.setTarget(4); S.bl.setTarget(12); S.al.setTarget(0.15);
+      S.bo.setTarget(0.8);
+    }
+  }
+
+  function allSettled() {
+    return !dragging && S.x.isSettled() && S.scale.isSettled() && S.sx.isSettled() &&
+      S.sy.isSettled() && S.ox.isSettled() && S.oy.isSettled() && S.bl.isSettled() &&
+      S.al.isSettled() && S.bo.isSettled();
+  }
+
+  function step() {
+    setTargets();
+    if (!dragging) S.x.update(DT);
+    // Étirement selon la vitesse (même formule que scripts.js, vitesse verticale nulle)
+    const vm = Math.abs(S.x.velocity);
+    const squish = Math.min(0.15, vm / 3000);
+    if (vm > 50) { S.sx.setTarget(1 + squish); S.sy.setTarget(1 - squish * 0.5); }
+    else { S.sx.setTarget(1); S.sy.setTarget(1); }
+
+    const sc = S.scale.update(DT), sx = S.sx.update(DT), sy = S.sy.update(DT);
+    const ox = S.ox.update(DT), oy = S.oy.update(DT), bl = S.bl.update(DT);
+    const al = S.al.update(DT), bo = S.bo.update(DT);
+
+    blob.style.transform = 'translate3d(' + S.x.value + 'px,0,0) scale(' + (sc * sx) + ', ' + (sc * sy) + ')';
+    const ia = al * 0.6;
+    blob.style.boxShadow =
+      ox + 'px ' + oy + 'px ' + bl + 'px rgba(0, 0, 0, ' + al + '), ' +
+      'inset ' + (ox * 0.3) + 'px ' + (oy * 0.4) + 'px 16px rgba(0, 0, 0, ' + ia + '), ' +
+      'inset ' + (-ox * 0.3) + 'px ' + (-oy * 0.4) + 'px 16px rgba(255, 255, 255, ' + (ia * 0.8) + ')';
+    const disp = blob._lgDisp;
+    if (disp) disp.setAttribute('scale', (blob._lgMax || 1) * REFRACTION_SCALE * bo);
+
+    raf = allSettled() ? null : requestAnimationFrame(step);
+  }
+
+  function kick() { if (!raf) raf = requestAnimationFrame(step); }
+
+  window.LGNAV = {
+    // mode : 'snap' (placement instantané), 'glide' (ressort vers la cible), 'drag' (suit le doigt)
+    setX(px, mode) {
+      if (mode === 'snap') {
+        S.x.value = px; S.x.target = px; S.x.velocity = 0;
+      } else if (mode === 'drag') {
+        const now = performance.now();
+        let v = 0;
+        if (lastInstantX !== null && now > lastInstantT) v = (px - lastInstantX) / ((now - lastInstantT) / 1000);
+        lastInstantX = px; lastInstantT = now;
+        S.x.value = px; S.x.target = px; S.x.velocity = v;
+      } else {
+        S.x.setTarget(px);
+      }
+      kick();
+    },
+    setDragging(v) { dragging = v; kick(); }
+  };
+  kick();
 })();
 </script>
 </body>
