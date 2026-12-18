@@ -31,7 +31,7 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
 .screen { display:none; min-height:100vh; }
 .screen.active { display:flex; }
 
-/* ── SPLASH VIDÉO D'INTRO ── */
+
 .intro-screen {
   position:fixed; inset:0; z-index:10000;
   background:#000;
@@ -43,7 +43,7 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
 .intro-screen.fade-out { opacity:0; pointer-events:none; }
 .intro-screen video { width:100%; height:100%; object-fit:cover; display:block; }
 
-/* ── BANNIÈRE PROMO (YouTube / Netflix) ── */
+
 .promo-banner {
   position:fixed; top:0; left:0; right:0; width:100%; z-index:101;
   background:linear-gradient(135deg,#141420,#1b1b28);
@@ -69,7 +69,7 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
   .promo-banner-text-mobile, .promo-banner-badges-mobile { display:flex; }
 }
 
-/* ── LOGIN ── */
+
 #loginScreen { align-items:center; justify-content:center; background:radial-gradient(ellipse at 30% 50%, #1a1228 0%, var(--dark) 60%); }
 #loginScreen::after { content:''; position:absolute; width:600px; height:600px; border-radius:50%; background:radial-gradient(circle, rgba(201,168,76,0.07) 0%, transparent 70%); top:50%; left:50%; transform:translate(-50%,-50%); pointer-events:none; }
 .login-box { background:var(--glass); border:1px solid var(--glass-border); backdrop-filter:blur(20px); border-radius:4px; padding:60px 50px; width:420px; text-align:center; position:relative; z-index:1; animation:fadeUp .8s ease; }
@@ -87,7 +87,7 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
 .switch-link { margin-top:20px; font-size:.8rem; color:var(--muted); }
 .switch-link span { color:var(--gold); cursor:pointer; text-decoration:underline; }
 
-/* ── PROFILES ── */
+
 #profilesScreen { flex-direction:column; align-items:center; justify-content:center; background:radial-gradient(ellipse at 60% 40%, #0e1020 0%, var(--dark) 70%); padding:40px 20px; min-height:100vh; position:relative; overflow:hidden; }
 #profilesScreen h1 { font-family:'Canal',sans-serif; font-size:1.1rem; letter-spacing:.35em; color:var(--muted); text-transform:uppercase; margin-bottom:50px; position:relative; z-index:2; }
 .profiles-grid { display:flex; flex-wrap:wrap; gap:30px; justify-content:center; max-width:700px; position:relative; z-index:2; }
@@ -107,12 +107,12 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
 .btn-outline { padding:10px 28px; background:transparent; border:1px solid var(--glass-border); border-radius:2px; color:var(--muted); font-family:'Canal',sans-serif; font-size:.75rem; letter-spacing:.2em; text-transform:uppercase; cursor:pointer; transition:all .3s; }
 .btn-outline:hover { border-color:var(--gold); color:var(--gold); }
 
-/* ── PROFILES : fond en fondu (affiches récentes) — ordinateur ET app mobile ── */
+
 .profiles-hero-bg { display:block; position:absolute; inset:0; z-index:0; }
 .profiles-hero-layer { position:absolute; inset:0; background:#000 no-repeat center center/cover; opacity:0; transition:opacity 1.6s ease; }
 .profiles-hero-layer.active { opacity:1; }
 .profiles-hero-gradient { position:absolute; inset:0; background:linear-gradient(to bottom, rgba(5,5,8,0.15) 0%, rgba(5,5,8,0.35) 40%, var(--dark) 92%); }
-/* Logo du film, positionné en bas à gauche du fond, superposé à chaque affiche */
+
 .profiles-hero-logo { position:absolute; left:100px; bottom:300px; max-width:260px; max-height:220px; object-fit:contain; z-index:1; filter:drop-shadow(0 6px 24px rgba(0,0,0,0.85)); }
 #profilesScreen.has-hero h1 { text-shadow:0 2px 10px rgba(0,0,0,0.8); }
 .mobile-edit-tile { display:none; }
@@ -124,7 +124,7 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
   .mobile-edit-tile { display:flex !important; }
 }
 
-/* ── BOTTOM NAV (app mobile uniquement, style Netflix) ── */
+
 .bottom-nav-mobile { display:none; }
 @media(max-width:768px){
   body.has-bottom-nav .bottom-nav-mobile { display:flex; }
@@ -155,12 +155,12 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
   .bn-avatar { width:24px; height:24px; border-radius:50%; object-fit:cover; display:block; border:1.5px solid transparent; }
   .bn-item.active .bn-avatar { border-color:var(--text); }
 
-  /* Le fond opaque d'origine devient le socle du verre ; l'effet liquide vient de .bn-liquid-blob */
+  
   .bottom-nav-mobile { position:fixed; }
   .bn-item { position:relative; z-index:1; }
 }
 
-/* ── MODAL ── */
+
 .modal-overlay { display:none; position:fixed; inset:0; z-index:1000; background:rgba(5,5,8,0.92); backdrop-filter:blur(10px); align-items:center; justify-content:center; }
 .modal-overlay.open { display:flex; }
 .modal-box { background:var(--dark3); border:1px solid var(--glass-border); border-radius:4px; padding:40px; width:540px; max-height:90vh; overflow-y:auto; animation:fadeUp .4s ease; position:relative; }
@@ -179,7 +179,7 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
 .btn-danger { padding:12px 20px; background:transparent; border:1px solid rgba(200,50,50,0.3); border-radius:2px; color:rgba(200,80,80,0.8); font-family:'Canal',sans-serif; font-size:.75rem; letter-spacing:.15em; text-transform:uppercase; cursor:pointer; transition:all .3s; }
 .btn-danger:hover { border-color:red; color:red; }
 
-/* ── NAVBAR ── */
+
 .navbar { position:fixed; top:var(--banner-h); left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:0 40px; height:64px; background:linear-gradient(to bottom,rgba(5,5,8,0.95) 0%,transparent 100%); backdrop-filter:blur(8px); border-bottom:1px solid rgba(201,168,76,0.06); gap:20px; }
 .nav-logo { font-family:'Canal',sans-serif; font-size:1.4rem; font-weight:900; letter-spacing:.2em; background:linear-gradient(135deg,var(--gold),var(--gold-light)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; flex-shrink:0; }
 .nav-links { display:flex; gap:24px; flex-shrink:0; }
@@ -206,7 +206,7 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
 .mss-item-thumb.ch img { max-width:80%; max-height:80%; object-fit:contain; }
 .search-no-result { padding:16px; text-align:center; color:var(--muted); font-size:.8rem; }
 
-/* ── RECHERCHE : page dédiée plein écran (app mobile uniquement) ── */
+
 .mobile-search-screen { display:none; position:fixed; inset:0; z-index:600; background:var(--dark); flex-direction:column; overflow-y:auto; -webkit-overflow-scrolling:touch; }
 .mobile-search-screen.open { display:flex; }
 .mss-header { display:flex; align-items:center; gap:14px; padding:26px 20px 8px; }
@@ -235,10 +235,10 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
 .nav-profile-img { width:32px; height:32px; border-radius:50%; border:1.5px solid var(--glass-border); cursor:pointer; object-fit:cover; transition:border-color .3s; }
 .nav-profile-img:hover { border-color:var(--gold); }
 
-/* ── HOME SCREEN ── */
+
 #homeScreen { flex-direction:column; background:var(--dark); }
 
-/* HERO */
+
 .hero { height:100vh; position:relative; display:flex; align-items:flex-end; padding:0 60px 80px; overflow:hidden; }
 .hero-bg { position:absolute; inset:0; background:url('https://disney.images.edge.bamgrid.com/ripcut-delivery/v2/variant/disney/b889732f-6372-4c55-86ca-96657e478a7a/compose?aspectRatio=1.78&format=webp&width=1200') center/cover; transition:background-image 0s; }
 .hero-bg.fade-out { opacity:0; transition:opacity 0.5s ease; }
@@ -246,7 +246,7 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
 .hero-bg::after { content:''; position:absolute; inset:0; background:linear-gradient(to top,var(--dark) 0%,rgba(5,5,8,0.4) 40%,rgba(5,5,8,0.2) 100%); }
 
 
-/* ── CARROUSEL DES CATÉGORIES (sous le hero) ── */
+
 .cat-carousel { position:relative; z-index:2; margin:0 -40px 36px; }
 .cat-track { display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x proximity; padding:6px 40px 10px; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
 .cat-track::-webkit-scrollbar { display:none; }
@@ -268,14 +268,14 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
   .cat-tile { width:120px; height:88px; border-radius:8px; }
   .cat-arrow { display:none; }
 }
-/* Page d'une catégorie */
+
 .cat-page-header { display:flex; align-items:center; gap:14px; margin-bottom:28px; }
 .cat-back { background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); color:var(--text); width:38px; height:38px; border-radius:50%; font-size:1.2rem; cursor:pointer; flex-shrink:0; }
 .cat-page-title { font-family:'Canal',sans-serif; font-size:1.1rem; letter-spacing:.25em; text-transform:uppercase; color:var(--text); }
 .cat-empty { color:var(--muted); font-size:.85rem; padding:40px 0; text-align:center; }
 @media(max-width:768px){ .cat-page-title { font-size:.9rem; letter-spacing:.18em; } }
 
-/* HERO SLIDESHOW CONTROLS */
+
 .hero-slideshow-bar {
   position:absolute;
   bottom:28px;
@@ -326,7 +326,7 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
 .btn-more { display:flex; align-items:center; gap:8px; padding:13px 28px; background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); border-radius:2px; color:var(--text); font-family:'Canal',sans-serif; font-size:.85rem; letter-spacing:.1em; cursor:pointer; transition:background .2s; }
 .btn-more:hover { background:rgba(255,255,255,0.2); }
 
-/* CATALOG */
+
 .catalog { padding:40px 40px 80px; position:relative; z-index:1; }
 .section-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:24px; }
 .section-title { font-family:'Canal',sans-serif; font-size:.85rem; letter-spacing:.35em; text-transform:uppercase; color:var(--text); }
@@ -336,9 +336,9 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
 .cards-row::-webkit-scrollbar-thumb { background:rgba(201,168,76,0.3); border-radius:2px; }
 .movie-card { flex-shrink:0; width:240px; cursor:pointer; transition:transform .3s; position:relative; overflow:hidden; border-radius:4px; content-visibility:auto; contain-intrinsic-size:240px 175px; }
 .movie-card:hover { transform:scale(1.06) translateY(-4px); z-index:2; }
-/* Affiche mobile (portrait, thumb JustWatch) : masquée sur ordinateur */
+
 .movie-card img.poster-mobile { display:none; }
-/* Affiche ordinateur : format 16/9 construite à partir du backdrop + logo déjà présents dans les données */
+
 .movie-card .poster-desktop { display:flex; position:relative; width:100%; aspect-ratio:16/9; min-height:135px; background:#1a1a2e no-repeat center/cover; border-radius:4px; overflow:hidden; align-items:flex-end; justify-content:center; }
 .movie-card .poster-desktop::after { content:''; position:absolute; inset:0; background:linear-gradient(to top,rgba(5,5,8,0.85) 0%,rgba(5,5,8,0.15) 45%,transparent 70%); pointer-events:none; }
 .movie-card .poster-desktop-logo { position:relative; z-index:1; max-width:32%; max-height:20%; object-fit:contain; margin-bottom:10px; filter:drop-shadow(0 4px 14px rgba(0,0,0,0.8)); background:none; width:auto; aspect-ratio:auto; min-height:0; border-radius:0; }
@@ -352,7 +352,7 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
 .movies-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:16px; }
 .catalog-section { margin-bottom:50px; }
 
-/* ── APERÇU AU SURVOL (façon Netflix) : ordinateur uniquement ── */
+
 .card-hover-preview {
   position:fixed; top:0; left:0; width:320px;
   background:var(--dark2); border-radius:6px; overflow:hidden;
@@ -395,7 +395,7 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
 .chp-tags { font-size:.72rem; color:var(--muted); }
 .chp-tags .chp-tag-sep { margin:0 6px; opacity:.5; }
 
-/* ── STREAMING PLATFORM SECTION ── */
+
 .streaming-section {
   padding:50px 40px 60px;
   position:relative;
@@ -425,7 +425,7 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
   background:linear-gradient(to right,rgba(201,168,76,0.3),transparent);
 }
 
-/* Vidéo de fond au survol */
+
 .streaming-video-bg {
   position:absolute;
   inset:0;
@@ -452,7 +452,7 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
   opacity:1;
 }
 
-/* Cartes plateformes */
+
 .streaming-platforms {
   display:flex;
   flex-wrap:wrap;
@@ -484,7 +484,7 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
   border-color:var(--gold);
   box-shadow:0 0 0 2px var(--gold), 0 10px 30px rgba(201,168,76,0.3);
 }
-/* Logo centré par défaut */
+
 .platform-card .card-logo {
   position:absolute;
   inset:0;
@@ -495,7 +495,7 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
   z-index:2;
   transition:opacity .4s ease;
 }
-/* Vidéo qui remplit la carte */
+
 .platform-card .card-video {
   position:absolute;
   inset:0;
@@ -506,11 +506,11 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
   transition:opacity .5s ease;
   z-index:1;
 }
-/* Au survol : vidéo apparaît, logo disparaît */
+
 .platform-card.playing .card-video { opacity:1; }
 .platform-card.playing .card-logo  { opacity:0; }
 
-/* Badge plateforme active affiché au-dessus de la vidéo */
+
 .streaming-active-badge {
   position:absolute;
   bottom:28px;
@@ -547,7 +547,7 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
   .streaming-active-badge { left:20px; bottom:16px; }
 }
 
-/* ── CARD ANNÉES 80 ── */
+
 .platform-card.card-full { background:#000; }
 .platform-card.card-full .card-logo { max-width:none; max-height:none; width:100%; height:100%; object-fit:cover; }
 .a80-tiles { display:flex; gap:14px; overflow-x:auto; padding:4px 2px 14px; scrollbar-width:thin; scrollbar-color:rgba(201,168,76,0.3) transparent; -webkit-overflow-scrolling:touch; }
@@ -565,7 +565,7 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
 .a80-cards-wrap { display:flex; flex-wrap:wrap; gap:14px; }
 @media(max-width:768px){ .a80-tile { width:160px; } }
 
-/* ── TV SCREEN ── */
+
 #tvScreen { flex-direction:column; background:var(--dark); padding-top:calc(64px + var(--banner-h)); min-height:100vh; }
 .tv-header { padding:30px 40px 20px; }
 .tv-header h2 { font-family:'Canal',sans-serif; font-size:1rem; letter-spacing:.35em; color:var(--gold); text-transform:uppercase; }
@@ -599,7 +599,7 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
   position:relative;
 }
 .tv-channel-logo-wrap img { width:100%; height:100%; object-fit:cover; }
-/* Pochette d'album radio : affichée en taille normale (non recadrée/adaptée au 16:9) */
+
 .tv-channel-logo-wrap.has-cover { background:#0d0d14; }
 .tv-channel-logo-wrap.has-cover img { width:auto; height:auto; max-width:100%; max-height:100%; object-fit:contain; }
 .tv-channel-info {
@@ -639,7 +639,7 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
   transition:width .3s;
 }
 @media(max-width:768px){
-  /* ── Catégories en scroll horizontal ── */
+  
   .tv-categories {
     display:flex;
     flex-wrap:nowrap;
@@ -657,7 +657,7 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
     border-radius:20px;
   }
 
-  /* ── Grille TV → liste verticale style app TV ── */
+  
   .tv-channels-grid {
     display:flex;
     flex-direction:column;
@@ -666,7 +666,7 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
     grid-template-columns:unset;
   }
 
-  /* ── Chaque chaîne : rangée horizontale style iOS TV ── */
+  
   .tv-channel {
     background:transparent;
     border:none;
@@ -684,7 +684,7 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
     box-shadow:none;
   }
 
-  /* Vignette 16:9 à gauche (comme aperçu chaîne) */
+  
   .tv-channel-logo-wrap {
     flex-shrink:0;
     width:128px;
@@ -706,7 +706,7 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
     left:0;
     opacity:1;
   }
-  /* Pochette d'album radio : affichée en taille normale (non recadrée/adaptée au 16:9) */
+  
   .tv-channel-logo-wrap.has-cover { background:#0d0d14; }
   .tv-channel-logo-wrap.has-cover img {
     width:auto;
@@ -720,7 +720,7 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
     transform:translate(-50%,-50%);
   }
 
-  /* Infos à droite */
+  
   .tv-channel-info {
     flex:1;
     padding:0 10px 0 14px;
@@ -752,7 +752,7 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
     background:var(--gold);
   }
 
-  /* Bouton "skip" (chevron) à droite */
+  
   .tv-channel::after {
     content:'';
     flex-shrink:0;
@@ -766,14 +766,12 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
     background-position:center;
   }
 
-  /* Header TV */
+  
   .tv-header { padding:16px 14px 8px; }
   .tv-header h2 { font-size:.9rem; }
 }
 
-/* ══════════════════════════════════════════
-   ── FILM PRESENTATION MODAL — VERSION AMÉLIORÉE ──
-   ══════════════════════════════════════════ */
+
 .film-modal-overlay {
   display:none; position:fixed; inset:0; z-index:500;
   background:var(--dark); backdrop-filter:none;
@@ -784,8 +782,7 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
 .film-modal-overlay.open { display:flex; }
 @keyframes fadeIn { from{opacity:0} to{opacity:1} }
 
-/* La modale entière défile : le hero fait 100vh, donc pour voir
-   les onglets Suggestions / Détails il faut scroller (bouger la souris) */
+
 .film-modal {
   position:relative; width:100vw; height:100vh;
   background:var(--dark2);
@@ -799,7 +796,7 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
 .film-modal::-webkit-scrollbar-thumb { background:rgba(201,168,76,0.3); border-radius:4px; }
 @keyframes slideUp { from{opacity:0;transform:translateY(50px) scale(0.96)} to{opacity:1;transform:translateY(0) scale(1)} }
 
-/* ── HERO PLEIN ÉCRAN (backdrop cinématographique) ── */
+
 .film-modal-hero {
   position:relative; width:100%; height:100vh; min-height:600px; overflow:hidden;
 }
@@ -810,7 +807,7 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
   transform:scale(1.03);
   transform-origin:center center;
 }
-/* ── VIDÉO DE FOND (se déclenche après quelques secondes sur la fiche film, façon Netflix) ── */
+
 .film-modal-hero video.backdrop-video {
   position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block;
   filter:brightness(0.40) saturate(1.2);
@@ -820,12 +817,12 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
   transform-origin:center center;
 }
 .film-modal-hero video.backdrop-video.show { opacity:1; }
-/* ── VIDÉO DE FOND YOUTUBE (alternative aux liens .mp4, même effet) ── */
-/* Technique "cover" : l'iframe est surdimensionné et centré pour toujours remplir le cadre 16:9 */
+
+
 .film-modal-hero iframe.backdrop-video-yt {
   position:absolute; top:50%; left:50%;
-  width:100vw; height:56.25vw;          /* 16:9 basé sur la largeur */
-  min-height:100vh; min-width:177.78vh; /* 16:9 basé sur la hauteur, pour toujours couvrir l'écran */
+  width:100vw; height:56.25vw;          
+  min-height:100vh; min-width:177.78vh; 
   transform:translate(-50%,-50%);
   border:0; pointer-events:none; display:block;
   filter:brightness(0.40) saturate(1.2);
@@ -833,7 +830,7 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
   transition:opacity 1s ease;
 }
 .film-modal-hero iframe.backdrop-video-yt.show { opacity:1; }
-/* Dégradé double : bas vers haut + gauche vers droite pour effet cinéma */
+
 .film-modal-hero::after {
   content:''; position:absolute; inset:0;
   background:
@@ -841,11 +838,11 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
     linear-gradient(to right, rgba(13,13,20,0.55) 0%, transparent 65%);
 }
 
-/* ── Barre de progression de la vidéo de fond (TVOD) ── */
+
 .film-bg-progress {
   position:absolute; left:0; right:0; bottom:0; height:14px; z-index:10;
   cursor:pointer; opacity:0; pointer-events:none; transition:opacity .3s;
-  touch-action:none; display:none; /* visible uniquement en plein écran */
+  touch-action:none; display:none; 
 }
 .film-modal-hero:fullscreen .film-bg-progress, .film-modal-hero:-webkit-full-screen .film-bg-progress { display:block; }
 .film-bg-progress.show { opacity:1; pointer-events:auto; }
@@ -853,7 +850,7 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
 .film-bg-progress-fill { position:absolute; left:0; bottom:0; height:4px; width:0; background:var(--gold); transition:width .25s linear, height .2s; pointer-events:none; }
 .film-bg-progress:hover::before, .film-bg-progress.drag::before,
 .film-bg-progress:hover .film-bg-progress-fill, .film-bg-progress.drag .film-bg-progress-fill { height:8px; }
-/* ── Boutons plein écran / son de la vidéo de fond (liens TVOD uniquement) ── */
+
 .film-modal-bgctl {
   position:absolute; top:22px; z-index:10;
   width:42px; height:42px; border-radius:50%;
@@ -865,7 +862,7 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
 }
 .film-modal-bgctl.show { opacity:1; pointer-events:auto; }
 .film-modal-bgctl.show:hover { background:rgba(201,168,76,0.35); border-color:var(--gold); transform:scale(1.08); }
-/* En plein écran : on met le hero entier en plein écran pour garder barre de progression + boutons visibles */
+
 .film-modal-hero:fullscreen, .film-modal-hero:-webkit-full-screen { width:100vw; height:100vh; background:#000; }
 .film-modal-hero:fullscreen::after, .film-modal-hero:-webkit-full-screen::after { display:none !important; }
 .film-modal-hero:fullscreen > :not(video.backdrop-video):not(.film-bg-progress):not(.film-modal-bgctl):not(audio),
@@ -874,7 +871,7 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
 .film-modal-hero:fullscreen .film-bg-progress, .film-modal-hero:-webkit-full-screen .film-bg-progress { height:22px; }
 .film-modal-hero.fs-idle { cursor:none; }
 .film-modal-hero.fs-idle .film-modal-bgctl { opacity:0 !important; pointer-events:none !important; }
-/* Bouton fermer */
+
 .film-modal-close {
   position:absolute; top:22px; right:26px; z-index:10;
   width:42px; height:42px; border-radius:50%;
@@ -885,20 +882,20 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
 }
 .film-modal-close:hover { background:rgba(201,168,76,0.35); border-color:var(--gold); transform:scale(1.08); }
 
-/* Contenu superposé en bas du hero : logo/titre, badges, description, actions */
+
 .film-modal-hero-content {
   position:absolute; left:0; right:0; bottom:0; z-index:2;
   padding:0 60px 56px; max-width:920px;
 }
 
-/* ── LOGO OFFICIEL DU FILM/SÉRIE ── */
+
 .film-modal-logo-img {
   max-width:440px;
   max-height:170px;
   object-fit:contain;
-  display:none; /* géré par JS avec preload */
+  display:none; 
   margin-bottom:18px;
-  /* Ombre forte pour lisibilité sur fond sombre */
+  
   filter:
     drop-shadow(0 6px 40px rgba(0,0,0,1))
     drop-shadow(0 2px 12px rgba(0,0,0,0.95))
@@ -910,7 +907,7 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
   to   { opacity:1; transform:translateY(0)   scale(1);    }
 }
 
-/* ── TITRE FALLBACK (quand pas de logo) ── */
+
 .film-modal-title {
   font-family:'Canal',sans-serif;
   font-size:clamp(2rem,5vw,3.8rem);
@@ -920,11 +917,11 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
     0 0 100px rgba(0,0,0,0.8);
   line-height:1; letter-spacing:.04em;
   margin-bottom:16px;
-  display:none; /* géré par JS */
+  display:none; 
   animation:logoReveal .5s ease both;
 }
 
-/* Ligne d'infos rapides : année · durée · genre + badges HD/5.1 */
+
 .film-modal-quickline {
   display:flex; align-items:center; gap:10px; flex-wrap:wrap;
   font-size:.85rem; color:rgba(232,228,216,0.82); margin-bottom:20px;
@@ -980,7 +977,7 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
 }
 .btn-trailer:hover { background:rgba(201,168,76,0.22); border-color:var(--gold); }
 
-/* Trailer btn on card overlay */
+
 .trailer-btn-card {
   width:30px; height:30px; border-radius:50%;
   background:rgba(201,168,76,0.85); border:none;
@@ -994,7 +991,7 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
 .trailer-btn-card:hover { transform:scale(1.12); background:var(--gold); }
 
 
-/* ── ÉPISODES (façon Disney+ / TMDB) ── */
+
 .eps-season-pill{position:relative;display:inline-flex;align-items:center;margin-bottom:26px;}
 .eps-season-pill select{
   appearance:none;-webkit-appearance:none;border:none;outline:none;cursor:pointer;
@@ -1026,14 +1023,14 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
 @keyframes epPulse{0%,100%{opacity:.55}50%{opacity:1}}
 
 .ep-card.active .ep-card-thumb{box-shadow:0 0 0 3px var(--gold);}
-/* Liste d'épisodes sous le lecteur */
+
 .player-eps{display:none;width:100%;max-width:960px;margin-top:24px;padding-bottom:50px;flex-shrink:0;}
 .player-overlay.has-eps{justify-content:flex-start;overflow-y:auto;-webkit-overflow-scrolling:touch;}
 .player-overlay.has-eps .player-header,.player-overlay.has-eps .player-frame{flex-shrink:0;}
 @media (min-width:901px){.player-eps .eps-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
 @media (max-width:768px){.player-eps{max-width:100%;margin-top:18px;}}
 
-/* ── ONGLETS : SUGGESTIONS / DÉTAILS ── */
+
 .film-modal-tabs {
   display:flex; align-items:center; gap:44px;
   padding:0 60px; border-bottom:1px solid rgba(255,255,255,0.09);
@@ -1058,7 +1055,7 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
 
 .fm-empty { color:var(--muted); font-size:.9rem; padding:50px 0; text-align:center; }
 
-/* Séparateur doré avant les méta (onglet Détails) */
+
 .film-modal-divider {
   height:1px;
   background:linear-gradient(to right, rgba(201,168,76,0.4), transparent);
@@ -1081,7 +1078,7 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
 }
 .film-meta-value { color:var(--text); line-height:1.5; }
 
-/* ── ÉLÉMENTS MOBILE UNIQUEMENT (façon app CANAL VOD) : masqués sur ordinateur ── */
+
 .film-modal-mobile-body,
 .film-modal-quickmeta,
 .film-modal-iconrow,
@@ -1091,7 +1088,7 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
   display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:18px;
 }
 
-/* ── SUGGESTION MINI-CARDS ── */
+
 .suggestion-card {
   width:100%; cursor:pointer;
   transition:transform .25s; position:relative;
@@ -1123,7 +1120,7 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
 }
 .suggestion-card:hover .suggestion-card-badge { opacity:1; }
 
-/* version choice modal */
+
 .version-choice-overlay {
   display:none; position:fixed; inset:0; z-index:600;
   background:rgba(0,0,0,0.7); backdrop-filter:blur(6px);
@@ -1168,7 +1165,7 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
 }
 .btn-version-cancel:hover { color:var(--text); }
 
-/* ── PLAYER MODAL ── */
+
 .player-overlay { display:none; position:fixed; inset:0; z-index:2000; background:rgba(5,5,8,0.97); align-items:center; justify-content:center; flex-direction:column; padding:20px; }
 .player-overlay.open { display:flex; }
 .player-header { display:flex; align-items:center; justify-content:space-between; width:100%; max-width:960px; padding:0 0 16px; transition:opacity 0.4s ease; }
@@ -1182,15 +1179,15 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
 .vz-reload-btn.spin { animation:vzspin .6s linear; }
 @keyframes vzspin { to { transform:rotate(360deg); } }
 #tvReloadBtn { top:18px; right:150px; }
-/* Boutons Épisode précédent / suivant (lecteurs embed des séries) */
+
 .ep-nav-btn svg{width:18px;height:18px;fill:currentColor;display:block;}
 .ep-nav-btn:disabled,.tv-float-btn.ep-nav-tv:disabled{opacity:.3;cursor:default;pointer-events:none;}
 #tvPrevBtn{top:18px;left:50%;transform:translateX(calc(-100% - 6px));}
 #tvNextBtn{top:18px;left:50%;transform:translateX(6px);}
 
-/* ── Cartes RADIO : vignette CARRÉE (format pochette / disque) au lieu du 16:9 ── */
+
 .tv-channel[data-radio-id] .tv-channel-logo-wrap {
-  width:72px; height:72px;            /* = hauteur de la carte sur ordinateur */
+  width:72px; height:72px;            
   aspect-ratio:1 / 1;
   border-right:none;
   background:#0d0d14;
@@ -1199,22 +1196,20 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
 .tv-channel[data-radio-id] .tv-channel-logo-wrap.has-cover img {
   position:absolute; top:0; left:0; transform:none;
   width:100%; height:100%; max-width:none; max-height:none;
-  object-fit:cover;                   /* la pochette (carrée) remplit toute la vignette */
+  object-fit:cover;                   
 }
 @media(max-width:768px){
   .tv-channel[data-radio-id] .tv-channel-logo-wrap {
-    width:76px; height:76px;          /* carré sur mobile */
+    width:76px; height:76px;          
     border-radius:8px;
     box-shadow:0 3px 10px rgba(0,0,0,0.45);
   }
 }
 
-/* ══════════════════════════════════════════
-   RADIO PLAYER — mini barre + plein écran
-   ══════════════════════════════════════════ */
+
 #radioAudioEl { display:none; }
 
-/* ── MINI PLAYER (barre basse type Spotify) ── */
+
 .radio-mini-player {
   position:fixed; left:0; right:0; bottom:0; z-index:2400;
   display:flex; align-items:center; gap:12px;
@@ -1238,7 +1233,7 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
 .radio-mini-btn:hover { border-color:var(--gold); color:var(--gold); }
 .radio-mini-close { font-size:.8rem; color:var(--muted); }
 
-/* ── FULL PLAYER (plein écran, comme un lecteur radio dédié) ── */
+
 .radio-full-player {
   position:fixed; inset:0; z-index:2600;
   display:flex; flex-direction:column; align-items:center;
@@ -1271,9 +1266,7 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
   .radio-full-controls { gap:28px; }
 }
 
-/* ══════════════════════════════════════════
-   LECTEUR CHAÎNES TV EN DIRECT (inspiré de l'appli TF1)
-   ══════════════════════════════════════════ */
+
 .tvch-player{ position:fixed; inset:0; z-index:2100; background:#000; display:none; flex-direction:column; }
 .tvch-player.open{ display:flex; }
 .tvch-header{ display:flex; align-items:center; gap:14px; padding:calc(18px + env(safe-area-inset-top,0px)) calc(24px + env(safe-area-inset-right,0px)) 18px calc(24px + env(safe-area-inset-left,0px)); background:linear-gradient(to bottom, rgba(0,0,0,0.85), transparent); position:absolute; top:0; left:0; right:0; z-index:2; transition:opacity .35s ease; }
@@ -1286,7 +1279,7 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
 .tvch-close{ background:transparent;border:none;color:#fff;font-size:1.4rem;cursor:pointer;width:40px;height:40px;display:flex;align-items:center;justify-content:center;flex-shrink:0; opacity:.85; transition:opacity .2s; }
 .tvch-close:hover{ opacity:1; }
 
-/* ── Affichage du numéro de chaîne en cours de frappe (zapping clavier) ── */
+
 .tvch-zap-display{ position:fixed; top:90px; right:40px; z-index:5000; background:rgba(5,5,8,0.9); border:1px solid var(--gold); border-radius:4px; padding:14px 30px; display:none; flex-direction:column; align-items:center; gap:2px; backdrop-filter:blur(10px); box-shadow:0 8px 30px rgba(0,0,0,0.55); animation:fadeUp .2s ease; }
 .tvch-zap-display.show{ display:flex; }
 .tvch-zap-num{ font-family:'Canal',sans-serif; font-size:2.4rem; font-weight:900; letter-spacing:.1em; background:linear-gradient(135deg,var(--gold),var(--gold-light)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; min-width:80px; text-align:center; line-height:1.1; }
@@ -1296,14 +1289,12 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
 .tvch-video-wrap{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; overflow:hidden; z-index:1; }
 .tvch-video-wrap video{ width:100%; height:100%; object-fit:contain; background:#000; }
 .tvch-video-wrap video::cue{ background:rgba(0,0,0,.65); color:#fff; }
-/* Image agrandie (geste à deux doigts, app mobile) : l'image remplit tout l'écran. Seul l'object-fit change : le cadre de la vidéo
-   ne bouge pas, donc les sous-titres restent exactement au même endroit. */
+
 .tvch-player.tvch-zoom .tvch-video-wrap video{ object-fit:cover !important; max-width:none !important; max-height:none !important; }
-/* Les lecteurs captent le geste à deux doigts eux-mêmes (pas de zoom de page) ; le défilement reste possible */
+
 .tvch-player, .fmp{ touch-action:pan-x pan-y; }
 
-/* En vrai plein écran (ordinateur), on garde un ratio strict 16/9 avec des bandes noires
-   si l'écran n'est pas exactement en 16/9, au lieu d'étirer/rogner l'image. */
+
 .tvch-player:fullscreen .tvch-video-wrap video,
 .tvch-player:-webkit-full-screen .tvch-video-wrap video{
   width:100%;
@@ -1372,9 +1363,7 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
 }
 
 
-/* ══════════════════════════════════════════
-   LECTEUR FILMS (liens .m3u / .m3u8) — même esprit que le lecteur des chaînes TV
-   ══════════════════════════════════════════ */
+
 .fmp{ position:fixed; inset:0; z-index:2300; background:#000; display:none; overflow:hidden; user-select:none; -webkit-user-select:none; color:#fff; font-family:'Canal',sans-serif; }
 .fmp.open{ display:block; }
 .fmp *{ -webkit-tap-highlight-color:transparent; }
@@ -1383,8 +1372,7 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
 .fmp video{ position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:#000; }
 .fmp canvas#fmpFreeze{ position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:#000; z-index:1; display:none; pointer-events:none; }
 .fmp video::cue{ background:rgba(0,0,0,.65); color:#fff; }
-/* Image agrandie (geste à deux doigts, app mobile) : l'image remplit tout l'écran. Seul l'object-fit change : le cadre de la
-   vidéo ne bouge pas, donc les sous-titres restent exactement au même endroit. */
+
 .fmp.fmp-zoom video, .fmp.fmp-zoom canvas#fmpFreeze{ object-fit:cover; }
 
 .fmp.fmp-nocursor{ cursor:none; }
@@ -1470,7 +1458,7 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
 }
 @media (prefers-reduced-motion:reduce){ .fmp *{ animation-duration:.01ms !important; transition-duration:.01ms !important; } }
 
-/* EPISODES PANEL */
+
 .episodes-panel { width:100%; max-width:960px; margin-top:14px; background:var(--dark3); border:1px solid var(--glass-border); border-radius:4px; padding:16px; }
 .seasons-tabs { display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap; }
 .season-tab { padding:6px 18px; border:1px solid var(--glass-border); border-radius:2px; background:transparent; color:var(--muted); font-family:'Canal',sans-serif; font-size:.72rem; letter-spacing:.15em; text-transform:uppercase; cursor:pointer; transition:all .3s; }
@@ -1479,7 +1467,7 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
 .ep-btn { padding:6px 14px; border:1px solid var(--glass-border); border-radius:2px; background:transparent; color:var(--muted); font-size:.72rem; letter-spacing:.1em; cursor:pointer; transition:all .3s; }
 .ep-btn:hover,.ep-btn.active { border-color:var(--gold); color:var(--gold); background:rgba(201,168,76,0.06); }
 
-/* MOBILE EP UI */
+
 .mobile-ep-ui { display:none; }
 @media (max-width:768px) {
   .episodes-panel { display:none !important; }
@@ -1496,7 +1484,7 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
   .mobile-ep-play { color:var(--gold); font-size:1rem; }
 }
 
-/* TV MODE */
+
 .tv-ep-panel { display:none; position:fixed; right:0; top:0; bottom:0; width:300px; z-index:2500; background:rgba(5,5,8,0.96); border-left:1px solid var(--glass-border); padding:70px 16px 24px; flex-direction:column; gap:0; overflow:hidden; }
 .tv-ep-panel.open { display:flex; }
 .tv-ep-panel-title { font-family:'Canal',sans-serif; font-size:.75rem; letter-spacing:.25em; color:var(--gold); text-transform:uppercase; margin-bottom:14px; padding-bottom:10px; border-bottom:1px solid var(--glass-border); }
@@ -1512,11 +1500,11 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
 #tvCloseBtn { top:18px; right:24px; }
 #tvEpBtn { top:18px; left:24px; }
 
-/* SEARCH RESULTS */
+
 #searchResultsSection { padding:20px 40px 80px; }
 #searchResultsSection h2 { font-family:'Canal',sans-serif; font-size:.85rem; letter-spacing:.35em; color:var(--text); text-transform:uppercase; margin-bottom:24px; }
 
-/* WISHLIST BTN */
+
 .wishlist-btn { position:absolute; top:8px; right:8px; width:30px; height:30px; border-radius:50%; background:rgba(5,5,8,0.75); border:1px solid rgba(201,168,76,0.3); color:var(--muted); font-size:14px; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all .25s; z-index:3; opacity:0; }
 .movie-card:hover .wishlist-btn { opacity:1; }
 .wishlist-btn.in-list { opacity:1; color:var(--gold); border-color:var(--gold); background:rgba(201,168,76,0.15); }
@@ -1525,11 +1513,11 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
 ::-webkit-scrollbar-track { background:transparent; }
 ::-webkit-scrollbar-thumb { background:rgba(201,168,76,0.2); border-radius:2px; }
 
-/* TOAST */
+
 .toast { position:fixed; bottom:30px; right:30px; z-index:3000; background:var(--dark3); border:1px solid var(--gold); color:var(--text); padding:14px 24px; border-radius:2px; font-size:.82rem; letter-spacing:.1em; transform:translateX(200px); opacity:0; transition:all .4s; }
 .toast.show { transform:translateX(0); opacity:1; }
 
-/* ── TV MAINTENANT / CE SOIR TABS ── */
+
 .tv-time-tabs {
   display:flex;
   align-items:center;
@@ -1566,7 +1554,7 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
 }
 .tv-time-tab:hover { color:var(--text); }
 
-/* Ce soir grid – même style que maintenant mais avec heure affichée différemment */
+
 .tv-channel-evening-time {
   font-size:.75rem;
   font-weight:700;
@@ -1585,7 +1573,7 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
   .tv-time-tab { padding:11px 16px; font-size:.72rem; letter-spacing:.12em; }
 }
 
-/* ── RESPONSIVE MOBILE ── */
+
 @media (max-width:768px) {
   .login-box { width:92vw; padding:36px 24px; }
   .navbar { padding:0 14px; height:56px; flex-wrap:nowrap; gap:10px; backdrop-filter:none; background:linear-gradient(to bottom,rgba(5,5,8,0.98) 0%,rgba(5,5,8,0.85) 75%,transparent 100%); justify-content:flex-start; }
@@ -1613,8 +1601,7 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
   .tv-channel img { width:100%; height:100%; object-fit:cover; }
   .tv-channel { padding:10px 8px; }
   .tv-channel-num { font-size:.6rem; }
-  /* Lecteur plein écran sur mobile (comme la version ordinateur) : l'embed prend tout l'écran,
-     le bouton fermer reste par-dessus en haut */
+  
   .player-overlay { padding:0; justify-content:flex-start; align-items:stretch; background:#000; }
   .player-header { position:absolute; top:0; left:0; right:0; z-index:5; max-width:100%; width:auto;
     padding:calc(env(safe-area-inset-top,0px) + 8px) 12px 18px; pointer-events:none;
@@ -1634,7 +1621,7 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
   .toast { right:14px; bottom:20px; padding:12px 18px; font-size:.76rem; }
   .card-hover-preview { display:none !important; }
 
-  /* Film modal mobile — façon fiche app CANAL VOD (identique à index-8) */
+  
   .film-modal-overlay { padding:0; align-items:stretch; }
   .film-modal { width:100%; height:100%; border-radius:0; margin:0; }
   .film-modal-hero { height:46vh; min-height:260px; }
@@ -1642,13 +1629,12 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
   .film-modal-logo-img { max-width:260px; max-height:100px; }
   .film-modal-title { font-size:1.9rem; }
   .film-modal-close { top:14px; right:14px; }
-  /* Sur mobile, la ligne d'infos / description / actions du hero sont remplacées
-     par le bloc app ci-dessous (quickmeta, actions pleine largeur, icônes, description, méta compacte) */
+  
   .film-modal-hero-content .film-modal-quickline,
   .film-modal-hero-content .film-modal-desc,
   .film-modal-hero-content > .film-modal-actions { display:none; }
 
-  /* ── Onglets Suggestions / Détails désactivés sur mobile : tout défile façon fiche app ── */
+  
   .film-modal-tabs { display:none; }
   .film-modal-tab-panels { padding:0; min-height:0; }
   #fmPanel-details { display:none !important; }
@@ -1670,7 +1656,7 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
   .suggestions-row { grid-template-columns:repeat(auto-fill,minmax(110px,1fr)); gap:10px; }
   .film-meta-label { min-width:90px; }
 
-  /* ── Corps façon app : quickmeta, actions, icônes, description, méta compacte ── */
+  
   .film-modal-mobile-body { display:flex; flex-direction:column; padding:18px 18px 4px; }
 
   .film-modal-quickmeta {
@@ -1690,7 +1676,7 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
   .film-modal-mobile-body .film-modal-actions .btn-lecture,
   .film-modal-mobile-body .film-modal-actions .btn-vof,
   .film-modal-mobile-body .film-modal-actions .btn-trailer { width:100%; }
-  .film-modal-mobile-body .wishlist-modal-btn { display:none; } /* remplacé par l'icône "Ma Liste" ci-dessous */
+  .film-modal-mobile-body .wishlist-modal-btn { display:none; } 
   .btn-lecture {
     padding:16px 20px; font-size:.88rem; border-radius:30px;
     background:linear-gradient(135deg,#f0405a,#d81830);
@@ -1724,7 +1710,7 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
   .film-meta-mobile-row { margin-bottom:6px; line-height:1.5; }
 }
 
-/* TV MODE player */
+
 body.tv-mode .player-overlay.open { padding:0; }
 body.tv-mode .player-overlay.open .player-header { display:none; }
 body.tv-mode .player-overlay.open .player-frame { max-width:100%; width:100%; height:100vh; aspect-ratio:unset; border-radius:0; border:none; }
@@ -1735,7 +1721,7 @@ body.tv-mode .player-overlay.open .mobile-ep-ui { display:none !important; }
   body.tv-avatar-open .avatar-grid img:focus { outline:3px solid var(--gold); border-color:var(--gold); transform:scale(1.1); }
 }
 
-/* ══ PAGE PLATEFORME (style Disney+) ══ */
+
 #platformScreen {
   display:none;
   flex-direction:column;
@@ -1823,16 +1809,14 @@ body.tv-mode .player-overlay.open .mobile-ep-ui { display:none !important; }
   .platform-content-area { padding:20px 16px 60px; }
 }
 
-/* ══════════════════════════════════════════
-   MULTI-LIVE — tuile, modale de sélection, vue multi-écrans
-   ══════════════════════════════════════════ */
+
 .mlv-icon-wrap { background:rgba(255,255,255,0.08) !important; }
 .mlv-icon-grid { display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:4px; width:38px; height:38px; }
 .mlv-icon-grid span { background:rgba(232,228,216,0.55); border-radius:2px; }
 .tv-channel-multilive .tv-channel-program { color:var(--text); }
 .tv-channel-multilive .tv-channel-time { color:var(--muted); }
 
-/* ── Modale de sélection des chaînes ── */
+
 .mlv-modal-overlay {
   display:none; position:fixed; inset:0; z-index:5000;
   background:rgba(0,0,0,0.7); backdrop-filter:blur(6px);
@@ -1874,7 +1858,7 @@ body.tv-mode .player-overlay.open .mobile-ep-ui { display:none !important; }
 }
 .mlv-start-btn:disabled { opacity:.35; cursor:not-allowed; }
 
-/* ── Vue multi-écrans plein écran ── */
+
 .mlv-view { display:none; position:fixed; inset:0; z-index:5100; background:#000; flex-direction:column; }
 .mlv-view.open { display:flex; }
 .mlv-view-header {
@@ -1916,7 +1900,7 @@ body.tv-mode .player-overlay.open .mobile-ep-ui { display:none !important; }
   background:rgba(0,0,0,0.55); color:var(--muted); font-size:.75rem; letter-spacing:.05em;
   text-align:center; padding:10px; z-index:2; pointer-events:none;
 }
-/* Mode "agrandi" : une seule chaîne occupe tout l'écran, cliquer dessus revient à la vue à 4 */
+
 .mlv-grid.expanded { grid-template-columns:1fr !important; grid-template-rows:1fr !important; }
 .mlv-grid.expanded .mlv-cell { display:none; }
 .mlv-grid.expanded .mlv-cell.expanded-cell { display:block; grid-column:1 / -1; grid-row:1 / -1; }
@@ -1924,8 +1908,42 @@ body.tv-mode .player-overlay.open .mobile-ep-ui { display:none !important; }
   .mlv-modal { max-width:100%; }
   .mlv-grid-3 .mlv-cell:nth-child(3) { grid-column:1 / 3; }
 }
-/* Tous les textes du site en MAJUSCULES */
+
 *,*::before,*::after{text-transform:uppercase !important;}
+</style>
+
+<style id="bn-glass-style">
+/* Liquid glass : même style que styles.css (.glass-inner) et scripts.js (ombre de repos) */
+body.has-bottom-nav .bn-liquid-blob {
+  background: none !important;
+  border: 0 !important;
+  border-radius: 26px !important;
+  box-shadow:
+    0px 4px 12px rgba(0, 0, 0, 0.15),
+    inset 0px 1.6px 16px rgba(0, 0, 0, 0.09),
+    inset 0px -1.6px 16px rgba(255, 255, 255, 0.12) !important;
+}
+
+/* Déplacement doux sans rebond : la bulle glisse vers le nouvel onglet sans effet de tremblement */
+body.has-bottom-nav .bn-liquid-blob:not(.bn-no-anim) {
+  transition:
+    transform .32s cubic-bezier(.22, 1, .36, 1),
+    width .32s cubic-bezier(.22, 1, .36, 1) !important;
+}
+body.has-bottom-nav .bn-liquid-blob.bn-no-anim {
+  transition: none !important;
+}
+
+/* Au repos la bulle est invisible ; elle n'apparaît que pendant l'appui ou le changement d'onglet */
+body.has-bottom-nav .bn-liquid-blob:not(.bn-liquid-on) {
+  opacity: 0 !important;
+  transition: opacity .18s ease !important;
+}
+body.has-bottom-nav .bn-liquid-blob.bn-liquid-on {
+  opacity: 1 !important;
+  transition: opacity .18s ease, transform .32s cubic-bezier(.22, 1, .36, 1), width .32s cubic-bezier(.22, 1, .36, 1) !important;
+}
+body.has-bottom-nav .bn-liquid-blob.bn-no-anim { transition: none !important; }
 </style>
 </head>
 <body>
@@ -14178,7 +14196,7 @@ function openJoyeusesPage(){
 
 <style>
 @media(max-width:768px){
-  /* 6 boutons : colonnes égales, libellés compacts pour éviter qu'ils se chevauchent */
+  
   .bottom-nav-mobile { left:8px !important; right:8px !important; padding:10px 2px !important; justify-content:stretch !important; }
   .bn-item { flex:1 1 0 !important; width:0; min-width:0 !important; padding:6px 0 !important; gap:5px !important; align-items:center; }
   .bn-item span {
@@ -14191,7 +14209,7 @@ function openJoyeusesPage(){
   .bn-item.active .bn-icon-default { display:none; }
   .bn-item.active .bn-icon-active { display:block; }
 }
-/* Avatar de profil en haut à droite (app mobile) — ouvre Mon Profil */
+
 .nav-profile-mobile { display:none; }
 @media(max-width:768px){
   .nav-profile-mobile {
@@ -14404,7 +14422,7 @@ function hcbGoExternal(url){
      s'appliquer proprement par-dessus tous les boutons existants.
      ══════════════════════════════════════════════════════════════ -->
 <style>
-/* Bulle qui glisse dans la barre du bas (Accueil / Rechercher / TV / Chaînes / Mon Profil) */
+
 .bn-liquid-blob { display:none; }
 @media(max-width:768px){
   .bn-liquid-blob {
@@ -14412,31 +14430,23 @@ function hcbGoExternal(url){
     position:absolute; top:6px; bottom:6px; left:6px; width:64px;
     z-index:0; pointer-events:none;
     border-radius:26px;
-    background:linear-gradient(135deg, rgba(255,255,255,0.30) 0%, rgba(255,255,255,0.06) 55%, rgba(255,255,255,0.16) 100%);
-    -webkit-backdrop-filter:blur(16px) saturate(200%);
-    backdrop-filter:blur(16px) saturate(200%);
-    border:1px solid rgba(255,255,255,0.4);
-    box-shadow:
-      inset 0 1.5px 1.5px rgba(255,255,255,0.55),
-      inset 0 -1.5px 2px rgba(0,0,0,0.2),
-      0 6px 16px rgba(0,0,0,0.35);
+    
+    
+    
+    
+    
     transition:
       left .5s cubic-bezier(.34,1.56,.64,1),
       width .5s cubic-bezier(.34,1.56,.64,1),
       transform .5s cubic-bezier(.34,1.56,.64,1);
   }
-  .bn-liquid-blob::before {
-    content:''; position:absolute; inset:0; border-radius:inherit;
-    background:radial-gradient(90% 60% at 30% 0%, rgba(255,255,255,0.6), transparent 60%);
-    mix-blend-mode:overlay; pointer-events:none;
-  }
+  
   .bn-liquid-blob.morphing { transform:scaleX(1.18); }
   .bottom-nav-mobile { overflow:hidden; }
   .bn-item { position:relative; z-index:1; }
 }
 
-/* Utilitaire liquid-glass réutilisable sur tous les boutons
-   (Regarder, Plus d'infos, Ma Liste, Lecture, VF/VO, Bande-annonce, pills Films/Séries...) */
+
 @media(max-width:768px){
   .liquid-glass {
     position:relative; overflow:hidden;
@@ -14469,7 +14479,7 @@ function hcbGoExternal(url){
       0 2px 8px rgba(0,0,0,0.3) !important;
     background:linear-gradient(135deg, rgba(255,255,255,0.26) 0%, rgba(255,255,255,0.08) 45%, rgba(255,255,255,0.18) 100%) !important;
   }
-  /* Variante teintée rouge pour les actions principales (Regarder / Lecture / VF) */
+  
   .liquid-glass-red {
     background:linear-gradient(135deg, rgba(232,20,30,0.55) 0%, rgba(160,10,20,0.32) 100%) !important;
     border-color:rgba(255,90,90,0.4) !important;
@@ -14477,7 +14487,7 @@ function hcbGoExternal(url){
   .liquid-glass-red:active {
     background:linear-gradient(135deg, rgba(255,32,48,0.68) 0%, rgba(180,15,25,0.42) 100%) !important;
   }
-  /* Variante teintée or (Bande-annonce) */
+  
   .liquid-glass-gold {
     background:linear-gradient(135deg, rgba(201,168,76,0.45) 0%, rgba(201,168,76,0.14) 100%) !important;
     border-color:rgba(240,208,128,0.45) !important;
@@ -14488,7 +14498,7 @@ function hcbGoExternal(url){
   .btn-play.liquid-glass { color:var(--text) !important; text-shadow:0 1px 4px rgba(0,0,0,0.6); }
   .fm-icon-circle.liquid-glass { border-radius:50% !important; }
 
-  /* La barre de recherche est un champ, pas un bouton : pas d'effet de pression/écrasement */
+  
   .mss-searchbar.liquid-glass { cursor:text; }
   .mss-searchbar.liquid-glass:active { transform:none !important; }
   .mss-searchbar.liquid-glass:focus-within {
@@ -14514,57 +14524,19 @@ function bnMoveLiquidBlob(el, snap){
   const x = Math.max(pad, el.offsetLeft + pad);
   const w = el.offsetWidth - pad * 2;
 
-  // Calque "loupe" : copie des onglets (créée une seule fois, ensuite on ne fait que synchroniser l'état)
-  let scaler = blob.querySelector('.bn-lens-scaler');
-  if(!scaler){
-    scaler = document.createElement('div'); scaler.className = 'bn-lens-scaler';
-    const inn = document.createElement('div'); inn.className = 'bn-lens-inner'; inn.setAttribute('aria-hidden','true');
-    scaler.appendChild(inn); blob.appendChild(scaler);
-  }
-  const inner = scaler.firstChild;
-  const items = Array.from(nav.querySelectorAll(':scope > .bn-item'));   // seulement les vrais onglets, pas les copies de la loupe
-  if(inner.children.length !== items.length){
-    inner.innerHTML = '';
-    items.forEach(it=>{
-      const c = it.cloneNode(true);
-      c.removeAttribute('onclick'); c.removeAttribute('data-bn'); c.tabIndex = -1;
-      c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));
-      inner.appendChild(c);
-    });
-  }
-  items.forEach((it,i)=>{
-    const c = inner.children[i];
-    c.classList.toggle('active', it.classList.contains('active'));
-    const im = it.querySelector('img'), cim = c.querySelector('img');
-    if(im && cim && cim.getAttribute('src') !== im.getAttribute('src')) cim.src = im.getAttribute('src');
-  });
-
-  // Géométrie (hors animation) : seulement si elle a changé
-  const nw = nav.clientWidth, nh = nav.clientHeight;
   let resized = false;
   if(Math.abs((parseFloat(blob.style.width)||0) - w) > .5){ blob.style.width = w + 'px'; resized = true; }
-  if(inner._w !== nw || inner._h !== nh){ inner.style.width = nw + 'px'; inner.style.height = nh + 'px'; inner._w = nw; inner._h = nh; }
-  inner.style.top = (-(blob.offsetTop + blob.clientTop)) + 'px';
-
-  const bl = blob.clientLeft;
-  const apply = (px)=>{
-    blob.style.transform = 'translate3d(' + px + 'px,0,0)';
-    inner.style.transform = 'translate3d(' + (-(px + bl)) + 'px,0,0)';   // reste aligné avec les vrais onglets
-  };
 
   clearTimeout(blob._lensTimeout);
   if(snap || resized || !blob._bnPlaced){   // placement instantané
-    blob.classList.remove('lens-moving');
     blob.classList.add('bn-no-anim');
-    apply(x);
+    blob.style.transform = 'translate3d(' + x + 'px,0,0)';
     void blob.offsetWidth;
     blob.classList.remove('bn-no-anim');
     blob._bnPlaced = true;
     return;
   }
-  blob.classList.add('lens-moving');
-  apply(x);
-  blob._lensTimeout = setTimeout(()=>blob.classList.remove('lens-moving'), 300);
+  blob.style.transform = 'translate3d(' + x + 'px,0,0)';
 }
 function bnRepositionLiquidBlob(){
   const active = document.querySelector('#bottomNavMobile > .bn-item.active');
@@ -15284,7 +15256,7 @@ function setMediaSession(){
 
 
 <style>
-/* Mini lecteur radio : au-dessus de la bottom nav sur mobile */
+
 @media(max-width:768px){
   body.has-bottom-nav .radio-mini-player{
     left:8px; right:8px;
@@ -15295,7 +15267,7 @@ function setMediaSession(){
     background:rgba(20,20,26,0.88);
     backdrop-filter:blur(22px); -webkit-backdrop-filter:blur(22px);
     box-shadow:0 8px 24px rgba(0,0,0,0.5);
-    z-index:899; /* juste sous la nav (900), jamais par-dessus */
+    z-index:899; 
     transform:translateY(calc(100% + 140px));
     opacity:0; pointer-events:none;
     transition:transform .35s cubic-bezier(.4,0,.2,1), opacity .25s;
@@ -15305,7 +15277,7 @@ function setMediaSession(){
 </style>
 
 <style id="bnSplitNavStyle">
-/* ── Barre du bas : pilule (Accueil · TV · Chaînes · Mon Profil) + bouton Rechercher à l'écart ── */
+
 .bn-search-btn, .mss-bottombar { display:none; }
 @media(max-width:768px){
   .bottom-nav-mobile { left:12px !important; right:84px !important; }
@@ -15325,7 +15297,7 @@ function setMediaSession(){
   .bn-search-btn svg { width:26px; height:26px; }
   .bn-search-btn:active { transform:scale(.92); }
 
-  /* Mode recherche : la barre disparaît, bouton accueil rond + champ en bas */
+  
   .mss-back { display:none; }
   .mss-list { padding-bottom:calc(110px + env(safe-area-inset-bottom)); }
   .mss-bottombar {
@@ -15346,7 +15318,7 @@ function setMediaSession(){
 </style>
 
 <style id="bnIosGlassStyle">
-/* ── Liquid Glass façon iOS 26 (identique à la capture Canal+) : verre translucide, fond visible à travers, reflet fin sur le bord ── */
+
 @media(max-width:768px){
   .bottom-nav-mobile,
   .body-x,
@@ -15363,24 +15335,21 @@ function setMediaSession(){
       inset 0 0 18px rgba(255,255,255,0.04),
       0 8px 28px rgba(0,0,0,0.38) !important;
   }
-  /* supprime les reflets lourds de l'ancien .liquid-glass sur ces éléments */
+  
   .mss-bottombar .liquid-glass::before,
   .mss-bottombar .liquid-glass::after { content:none !important; display:none !important; }
 
-  /* capsule de l'onglet actif : plus sombre que la barre, bord clair très fin */
+  
   .bn-liquid-blob {
-    background:linear-gradient(180deg, rgba(0,0,0,0.30) 0%, rgba(0,0,0,0.18) 100%) !important;
-    -webkit-backdrop-filter:blur(6px) saturate(140%) !important;
-    backdrop-filter:blur(6px) saturate(140%) !important;
-    border:1px solid rgba(255,255,255,0.14) !important;
-    box-shadow:
-      inset 0 1px 1px rgba(255,255,255,0.22),
-      inset 0 -1px 1px rgba(255,255,255,0.06),
-      0 2px 8px rgba(0,0,0,0.25) !important;
+    
+    
+    
+    
+    
   }
-  .bn-liquid-blob::before { display:none !important; }
+  
 
-  /* couleurs : inactif blanc cassé, actif rouge-rosé Canal+ */
+  
   .bn-item { color:rgba(255,255,255,0.88) !important; }
   .bn-item.active { color:#ff4d6a !important; }
   .bn-item.active span { font-weight:600; }
@@ -15394,7 +15363,7 @@ function setMediaSession(){
 
 <style id="mssAnimStyle">
 @media(max-width:768px){
-  /* ── La barre du bas se replie vers le bouton Accueil / la loupe s'étire en champ de recherche ── */
+  
   .bottom-nav-mobile {
     transform-origin:left bottom;
     transition:opacity .18s ease, transform .3s cubic-bezier(.3,1.1,.4,1) !important;
@@ -15410,7 +15379,7 @@ function setMediaSession(){
     display:flex !important; opacity:0; transform:scale(1.5); pointer-events:none;
   }
 
-  /* ── Écran de recherche : entrée / sortie ── */
+  
   .mobile-search-screen.open { animation:mssFadeIn .18s ease-out both; }
   .mobile-search-screen.open.closing { animation:mssFadeOut .16s ease-in both; }
 
@@ -15442,39 +15411,23 @@ function setMediaSession(){
 @media(max-width:768px){
   .bn-liquid-blob {
     overflow:hidden !important; z-index:2 !important;
-    background:rgba(30,30,34,0.95) !important;
-    -webkit-backdrop-filter:none !important; backdrop-filter:none !important;
-    border:1px solid rgba(255,255,255,0.22) !important;
-    box-shadow:
-      inset 0 0 0 1px rgba(0,0,0,0.55),
-      inset 3px 0 4px -1px rgba(255,70,90,0.55),
-      inset -3px 0 4px -1px rgba(70,200,255,0.5),
-      inset 0 1px 1px rgba(255,255,255,0.3),
-      0 4px 12px rgba(0,0,0,0.35) !important;
+    
+     
+    
+    
     transition:
       left .26s cubic-bezier(.3,1,.4,1.08),
       width .26s cubic-bezier(.3,1,.4,1.08) !important;
   }
-  .bn-lens-inner {
-    position:absolute; display:flex; align-items:center; box-sizing:border-box;
-    padding:10px 2px; pointer-events:none;
-    transform:none; filter:none;
-    transition:
-      left .26s cubic-bezier(.3,1,.4,1.08),
-      transform-origin .26s cubic-bezier(.3,1,.4,1.08),
-      transform .18s ease-out;
-  }
-  .bn-liquid-blob.lens-moving .bn-lens-inner {
-    transform:scale(1.12);
-    filter:drop-shadow(1.3px 0 0 rgba(255,60,90,0.6)) drop-shadow(-1.3px 0 0 rgba(60,200,255,0.5));
-  }
-  .bn-lens-inner .bn-item { color:#ff4d6a !important; pointer-events:none; }
+  
+  
+  
 }
 </style>
 
 <style id="bnHideOnModalStyle">
 @media(max-width:768px){
-  /* Fiche film / série ouverte : la barre du bas (et la loupe) glissent hors de l'écran */
+  
   body.film-modal-open .bottom-nav-mobile,
   body.film-modal-open .bn-search-btn {
     opacity:0 !important; transform:translateY(130%) !important; pointer-events:none !important;
@@ -15494,13 +15447,12 @@ function setMediaSession(){
 </script>
 
 <style id="bnNoAnimStyle">
-.bn-liquid-blob.bn-no-anim, .bn-liquid-blob.bn-no-anim .bn-lens-inner { transition:none !important; }
+
 </style>
 
 <style id="bnPerfStyle">
 @media(max-width:768px){
-  .bn-liquid-blob, .bn-lens-inner, .bottom-nav-mobile, .bn-search-btn,
-  .mss-home-btn, .mss-bottombar .mss-searchbar { will-change:transform; backface-visibility:hidden; -webkit-backface-visibility:hidden; }
+  
   .bn-liquid-blob { will-change:left,width; }
 }
 </style>
@@ -15513,52 +15465,33 @@ function setMediaSession(){
     transition:transform .26s cubic-bezier(.3,1,.4,1.06) !important;
     will-change:transform !important;
   }
-  .bn-liquid-blob.bn-no-anim, .bn-liquid-blob.bn-no-anim .bn-lens-inner, .bn-liquid-blob.bn-no-anim .bn-lens-scaler { transition:none !important; }
-  .bn-lens-scaler {
-    position:absolute; inset:0; transform:translateZ(0);
-    transition:transform .18s ease-out; will-change:transform;
-  }
-  .bn-liquid-blob.lens-moving .bn-lens-scaler { transform:scale(1.12); }
-  .bn-lens-inner {
-    left:0 !important; transform:translate3d(-7px,0,0);
-    transition:transform .26s cubic-bezier(.3,1,.4,1.06) !important;
-    filter:none !important; will-change:transform;
-  }
-  .bn-liquid-blob.lens-moving .bn-lens-inner { filter:none !important; }
-  /* franges colorées : appliquées seulement aux petits éléments (icônes / texte), pas à tout le calque */
-  .bn-liquid-blob.lens-moving .bn-lens-inner svg,
-  .bn-liquid-blob.lens-moving .bn-lens-inner img { filter:drop-shadow(1.3px 0 0 rgba(255,60,90,0.6)) drop-shadow(-1.3px 0 0 rgba(60,200,255,0.5)); }
-  .bn-liquid-blob.lens-moving .bn-lens-inner span { text-shadow:1px 0 rgba(255,60,90,0.55), -1px 0 rgba(60,200,255,0.5); }
+  
+  
+  
+  
+  
+  
+  
+  
 
-  /* champ de recherche : uniquement opacité + déplacement (plus de clip-path, qui force un repaint à chaque image) */
+  
   .mobile-search-screen .mss-bottombar .mss-searchbar { transform-origin:right center; }
 }
 @keyframes mssBarIn  { from{opacity:0; transform:translate3d(28px,0,0) scale(.92)} to{opacity:1; transform:none} }
 @keyframes mssBarOut { from{opacity:1; transform:none} to{opacity:0; transform:translate3d(28px,0,0) scale(.92)} }
 </style>
 <style id="bnTouchHeroStyle">
-/* ── Page actuelle : capsule noire + écriture rouge TOUJOURS visibles.
-      L'effet liquid glass (loupe qui grossit, franges de couleur, reflet) n'apparaît que pendant un choix / un glissement ── */
+
 @media(max-width:768px){
   .bn-liquid-blob{
     opacity:1;
     transition:transform .26s cubic-bezier(.3,1,.4,1.06) !important;
   }
-  .bn-liquid-blob.lens-moving,
-  .bn-liquid-blob.bn-dragging{
-    border-color:rgba(255,255,255,0.45) !important;
-    box-shadow:
-      inset 0 0 0 1px rgba(0,0,0,0.45),
-      inset 3px 0 5px -1px rgba(255,70,90,0.7),
-      inset -3px 0 5px -1px rgba(70,200,255,0.65),
-      inset 0 1.5px 1.5px rgba(255,255,255,0.55),
-      0 0 16px rgba(255,255,255,0.18),
-      0 6px 16px rgba(0,0,0,0.4) !important;
-  }
-  .bn-liquid-blob.bn-dragging{ transition:none !important; }
-  .bn-liquid-blob.bn-dragging .bn-lens-inner{ transition:none !important; }
+  
+  
+  
 
-  /* appui long + glisser sur la barre : le navigateur ne doit ni défiler, ni sélectionner, ni ouvrir un menu */
+  
   .bottom-nav-mobile{
     touch-action:none;
     -webkit-user-select:none; user-select:none;
@@ -15567,7 +15500,7 @@ function setMediaSession(){
   .bottom-nav-mobile img{ -webkit-user-drag:none; }
 }
 
-/* ── Hero (Accueil / Films / Séries) : swipe entre les 3 nouveautés ── */
+
 #heroSection{ touch-action:pan-y pinch-zoom; }
 .hero-content{ transition:opacity .4s ease, transform .35s cubic-bezier(.22,1,.36,1); }
 .hero-bg{ transition:background-image 0s, transform .35s cubic-bezier(.22,1,.36,1); }
@@ -15575,7 +15508,7 @@ function setMediaSession(){
 .hero.hero-dragging{ -webkit-user-select:none; user-select:none; cursor:grabbing; }
 .hero.hero-dragging .hero-content,
 .hero.hero-dragging .hero-bg{ transition:none !important; }
-/* Carrousel du hero : 3 panneaux (précédent / actuel / suivant) qui glissent avec le doigt */
+
 .hs-track{ position:absolute; inset:0; z-index:0; will-change:transform; transform:translate3d(0,0,0); }
 .hs-panel{ position:absolute; top:0; bottom:0; left:0; width:100%; display:flex; align-items:flex-end;
            padding:inherit; box-sizing:border-box; backface-visibility:hidden; -webkit-backface-visibility:hidden; pointer-events:none; }
@@ -15600,14 +15533,11 @@ function setMediaSession(){
     const w  = st.w || blob.offsetWidth;
     const px = Math.max(PAD, Math.min(nav.clientWidth - PAD - w, fx - w/2));
     blob.style.transform = 'translate3d('+px+'px,0,0)';
-    const inner = blob.querySelector('.bn-lens-inner');
-    if(inner) inner.style.transform = 'translate3d('+(-(px + blob.clientLeft))+'px,0,0)';
     // onglet situé sous la bulle
     const cx = px + w/2; let hover = 0, best = Infinity;
     tabs().forEach((it,i)=>{ const d = Math.abs(it.offsetLeft + it.offsetWidth/2 - cx); if(d < best){ best = d; hover = i; } });
     if(hover !== st.hover){
       st.hover = hover; buzz(6);
-      if(inner) Array.from(inner.children).forEach((c,i)=>c.classList.toggle('active', i === hover));  // aperçu dans la loupe
     }
   }
 
@@ -15621,7 +15551,7 @@ function setMediaSession(){
     st.w = blob.offsetWidth;
     st.hover = tabs().indexOf(act);
     clearTimeout(blob._hideT);
-    blob.classList.add('bn-dragging','lens-moving','bn-liquid-on');
+    blob.classList.add('bn-liquid-on');
     try{ nav.setPointerCapture(st.id); }catch(_){}
     buzz(12);
     follow(st.lastX);
@@ -15629,7 +15559,6 @@ function setMediaSession(){
 
   function endDrag(commit){
     clearTimeout(blob._lensTimeout);
-    blob.classList.remove('bn-dragging');
     const list = tabs();
     const target = list[st.hover];
     const cur = nav.querySelector(':scope > .bn-item.active');
@@ -15819,13 +15748,13 @@ function setMediaSession(){
 </script>
 
 <style id="bnSearchInNavStyle">
-/* ── Recherche = 6e onglet de la barre du bas + champ de recherche en haut de la page (comme Canal+) ── */
+
 .bn-search-btn { display:none !important; }
 @media(max-width:768px){
   .bottom-nav-mobile { left:10px !important; right:10px !important; }
   .bn-item span { font-size:.52rem !important; }
 
-  /* la barre reste visible sur la page Recherche (onglet « Recherche » actif) */
+  
   body.mss-open .bottom-nav-mobile,
   body.has-bottom-nav.mss-open .bottom-nav-mobile {
     display:flex !important; opacity:1 !important; transform:none !important; pointer-events:auto !important;
@@ -15902,6 +15831,328 @@ function mssFitNav(){
     visualViewport.addEventListener('resize', mssFitViewport);
     visualViewport.addEventListener('scroll', mssFitViewport);
   }
+})();
+</script>
+
+<!-- ═══ LIQUID GLASS (mobile : barre de navigation + barre de recherche) ═══ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="lgDefs"></defs></svg>
+<script>
+(function(){
+const SurfaceEquations = {
+  convex_circle: (x) => Math.sqrt(1 - Math.pow(1 - x, 2)),
+  convex_squircle: (x) => Math.pow(1 - Math.pow(1 - x, 4), 1 / 4),
+  concave: (x) => 1 - Math.sqrt(1 - Math.pow(x, 2)),
+  lip: (x) => {
+    const convex = Math.pow(1 - Math.pow(1 - Math.min(x * 2, 1), 4), 1 / 4);
+    const concave = 1 - Math.sqrt(1 - Math.pow(1 - x, 2)) + 0.1;
+    const smootherstep =
+      6 * Math.pow(x, 5) - 15 * Math.pow(x, 4) + 10 * Math.pow(x, 3);
+    return convex * (1 - smootherstep) + concave * smootherstep;
+  },
+};
+
+
+function calculateDisplacementMap1D(
+  glassThickness,
+  bezelWidth,
+  surfaceFn,
+  refractiveIndex,
+  samples = 128,
+) {
+  const eta = 1 / refractiveIndex;
+
+  function refract(normalX, normalY) {
+    const dot = normalY;
+    const k = 1 - eta * eta * (1 - dot * dot);
+    if (k < 0) return null;
+    const kSqrt = Math.sqrt(k);
+    return [
+      -(eta * dot + kSqrt) * normalX,
+      eta - (eta * dot + kSqrt) * normalY,
+    ];
+  }
+
+  const result = [];
+  for (let i = 0; i < samples; i++) {
+    const x = i / samples;
+    const y = surfaceFn(x);
+    const dx = x < 1 ? 0.0001 : -0.0001;
+    const y2 = surfaceFn(Math.max(0, Math.min(1, x + dx)));
+    const derivative = (y2 - y) / dx;
+    const magnitude = Math.sqrt(derivative * derivative + 1);
+    const normal = [-derivative / magnitude, -1 / magnitude];
+    const refracted = refract(normal[0], normal[1]);
+
+    if (!refracted) {
+      result.push(0);
+    } else {
+      const remainingHeightOnBezel = y * bezelWidth;
+      const remainingHeight = remainingHeightOnBezel + glassThickness;
+      result.push(refracted[0] * (remainingHeight / refracted[1]));
+    }
+  }
+  return result;
+}
+
+// Calculate 2D displacement map
+function calculateDisplacementMap2D(
+  canvasWidth,
+  canvasHeight,
+  objectWidth,
+  objectHeight,
+  radius,
+  bezelWidth,
+  maximumDisplacement,
+  precomputedMap,
+) {
+  const imageData = new ImageData(canvasWidth, canvasHeight);
+
+  for (let i = 0; i < imageData.data.length; i += 4) {
+    imageData.data[i] = 128;
+    imageData.data[i + 1] = 128;
+    imageData.data[i + 2] = 0;
+    imageData.data[i + 3] = 255;
+  }
+
+  const radiusSquared = radius * radius;
+  const radiusPlusOneSquared = (radius + 1) * (radius + 1);
+  const radiusMinusBezelSquared = Math.max(
+    0,
+    (radius - bezelWidth) * (radius - bezelWidth),
+  );
+  const widthBetweenRadiuses = objectWidth - radius * 2;
+  const heightBetweenRadiuses = objectHeight - radius * 2;
+  const objectX = (canvasWidth - objectWidth) / 2;
+  const objectY = (canvasHeight - objectHeight) / 2;
+
+  for (let y1 = 0; y1 < objectHeight; y1++) {
+    for (let x1 = 0; x1 < objectWidth; x1++) {
+      const idx = ((objectY + y1) * canvasWidth + objectX + x1) * 4;
+      const isOnLeftSide = x1 < radius;
+      const isOnRightSide = x1 >= objectWidth - radius;
+      const isOnTopSide = y1 < radius;
+      const isOnBottomSide = y1 >= objectHeight - radius;
+
+      const x = isOnLeftSide
+        ? x1 - radius
+        : isOnRightSide
+          ? x1 - radius - widthBetweenRadiuses
+          : 0;
+      const y = isOnTopSide
+        ? y1 - radius
+        : isOnBottomSide
+          ? y1 - radius - heightBetweenRadiuses
+          : 0;
+
+      const distanceToCenterSquared = x * x + y * y;
+      const isInBezel =
+        distanceToCenterSquared <= radiusPlusOneSquared &&
+        distanceToCenterSquared >= radiusMinusBezelSquared;
+
+      if (isInBezel) {
+        const opacity =
+          distanceToCenterSquared < radiusSquared
+            ? 1
+            : 1 -
+              (Math.sqrt(distanceToCenterSquared) - Math.sqrt(radiusSquared)) /
+                (Math.sqrt(radiusPlusOneSquared) - Math.sqrt(radiusSquared));
+        const distanceFromCenter = Math.sqrt(distanceToCenterSquared);
+        const distanceFromSide = radius - distanceFromCenter;
+        const cos = distanceFromCenter > 0 ? x / distanceFromCenter : 0;
+        const sin = distanceFromCenter > 0 ? y / distanceFromCenter : 0;
+        const bezelRatio = Math.max(
+          0,
+          Math.min(1, distanceFromSide / bezelWidth),
+        );
+        const bezelIndex = Math.floor(bezelRatio * precomputedMap.length);
+        const distance =
+          precomputedMap[
+            Math.max(0, Math.min(bezelIndex, precomputedMap.length - 1))
+          ] || 0;
+        const dX =
+          maximumDisplacement > 0 ? (-cos * distance) / maximumDisplacement : 0;
+        const dY =
+          maximumDisplacement > 0 ? (-sin * distance) / maximumDisplacement : 0;
+
+        imageData.data[idx] = Math.max(
+          0,
+          Math.min(255, 128 + dX * 127 * opacity),
+        );
+        imageData.data[idx + 1] = Math.max(
+          0,
+          Math.min(255, 128 + dY * 127 * opacity),
+        );
+        imageData.data[idx + 2] = 0;
+        imageData.data[idx + 3] = 255;
+      }
+    }
+  }
+  return imageData;
+}
+
+// Calculate specular highlight
+function calculateSpecularHighlight(
+  objectWidth,
+  objectHeight,
+  radius,
+  bezelWidth,
+  specularAngle = Math.PI / 3,
+) {
+  const imageData = new ImageData(objectWidth, objectHeight);
+  const specularVector = [Math.cos(specularAngle), Math.sin(specularAngle)];
+  const specularThickness = 1.5;
+  const radiusSquared = radius * radius;
+  const radiusPlusOneSquared = (radius + 1) * (radius + 1);
+  const radiusMinusSpecularSquared = Math.max(
+    0,
+    (radius - specularThickness) * (radius - specularThickness),
+  );
+  const widthBetweenRadiuses = objectWidth - radius * 2;
+  const heightBetweenRadiuses = objectHeight - radius * 2;
+
+  for (let y1 = 0; y1 < objectHeight; y1++) {
+    for (let x1 = 0; x1 < objectWidth; x1++) {
+      const idx = (y1 * objectWidth + x1) * 4;
+      const isOnLeftSide = x1 < radius;
+      const isOnRightSide = x1 >= objectWidth - radius;
+      const isOnTopSide = y1 < radius;
+      const isOnBottomSide = y1 >= objectHeight - radius;
+
+      const x = isOnLeftSide
+        ? x1 - radius
+        : isOnRightSide
+          ? x1 - radius - widthBetweenRadiuses
+          : 0;
+      const y = isOnTopSide
+        ? y1 - radius
+        : isOnBottomSide
+          ? y1 - radius - heightBetweenRadiuses
+          : 0;
+
+      const distanceToCenterSquared = x * x + y * y;
+      const isNearEdge =
+        distanceToCenterSquared <= radiusPlusOneSquared &&
+        distanceToCenterSquared >= radiusMinusSpecularSquared;
+
+      if (isNearEdge) {
+        const distanceFromCenter = Math.sqrt(distanceToCenterSquared);
+        const distanceFromSide = radius - distanceFromCenter;
+        const opacity =
+          distanceToCenterSquared < radiusSquared
+            ? 1
+            : 1 -
+              (distanceFromCenter - Math.sqrt(radiusSquared)) /
+                (Math.sqrt(radiusPlusOneSquared) - Math.sqrt(radiusSquared));
+        const cos = distanceFromCenter > 0 ? x / distanceFromCenter : 0;
+        const sin = distanceFromCenter > 0 ? -y / distanceFromCenter : 0;
+        const dotProduct = Math.abs(
+          cos * specularVector[0] + sin * specularVector[1],
+        );
+        const edgeRatio = Math.max(
+          0,
+          Math.min(1, distanceFromSide / specularThickness),
+        );
+        const sharpFalloff = Math.sqrt(1 - (1 - edgeRatio) * (1 - edgeRatio));
+        const coefficient = dotProduct * sharpFalloff;
+        const color = Math.min(255, 255 * coefficient);
+        const finalOpacity = Math.min(255, color * coefficient * opacity);
+
+        imageData.data[idx] = color;
+        imageData.data[idx + 1] = color;
+        imageData.data[idx + 2] = color;
+        imageData.data[idx + 3] = finalOpacity;
+      }
+    }
+  }
+  return imageData;
+}
+
+// Convert ImageData to data URL
+function imageDataToDataURL(imageData) {
+  const canvas = document.createElement("canvas");
+  canvas.width = imageData.width;
+  canvas.height = imageData.height;
+  const ctx = canvas.getContext("2d");
+  ctx.putImageData(imageData, 0, 0);
+  return canvas.toDataURL();
+}
+
+
+  const LG = {
+    surface: 'convex_squircle',
+    thickness: 150,
+    bezel: 30,
+    refractiveIndex: 1.5,
+    refractionScale: 1.5,
+    specular: 1,
+    blur: 0.5,
+    radius: 70
+  };
+  const TARGETS = ['bnLiquidBlob', 'mssSearchbar'];
+  const defs = document.getElementById('lgDefs');
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  const timers = {};
+
+  function buildFilter(el, w, h) {
+    const id = 'lgf-' + el.id;
+    let f = document.getElementById(id);
+    if (f) f.remove();
+
+    const radius = Math.min(LG.radius, Math.min(w, h) / 2);
+    const bezel = Math.min(LG.bezel, radius);
+    const fn = SurfaceEquations[LG.surface];
+    const pre = calculateDisplacementMap1D(LG.thickness, bezel, fn, LG.refractiveIndex);
+    const maxD = Math.max(...pre.map(Math.abs)) || 1;
+    const dispURL = imageDataToDataURL(
+      calculateDisplacementMap2D(w, h, w, h, radius, bezel, maxD, pre)
+    );
+    const specURL = imageDataToDataURL(calculateSpecularHighlight(w, h, radius, bezel));
+
+    f = document.createElementNS(SVGNS, 'filter');
+    f.setAttribute('id', id);
+    f.setAttribute('x', '0');
+    f.setAttribute('y', '0');
+    f.setAttribute('width', w);
+    f.setAttribute('height', h);
+    f.setAttribute('filterUnits', 'userSpaceOnUse');
+    f.setAttribute('color-interpolation-filters', 'sRGB');
+    f.innerHTML =
+      '<feGaussianBlur in="SourceGraphic" stdDeviation="' + LG.blur + '" result="blur"/>' +
+      '<feImage href="' + dispURL + '" x="0" y="0" width="' + w + '" height="' + h + '" result="map"/>' +
+      '<feDisplacementMap in="blur" in2="map" scale="' + (maxD * LG.refractionScale) + '" xChannelSelector="R" yChannelSelector="G" result="refr"/>' +
+      '<feImage href="' + specURL + '" x="0" y="0" width="' + w + '" height="' + h + '" result="spec"/>' +
+      '<feComposite in="spec" in2="SourceAlpha" operator="in" result="specIn"/>' +
+      '<feBlend in="refr" in2="specIn" mode="screen"/>';
+    defs.appendChild(f);
+    return id;
+  }
+
+  function apply(el) {
+    const w = Math.round(el.offsetWidth);
+    const h = Math.round(el.offsetHeight);
+    if (!w || !h) return;                  // élément caché : on attend son affichage
+    if (el.dataset.lgSize === w + 'x' + h) return;
+    el.dataset.lgSize = w + 'x' + h;
+    const id = buildFilter(el, w, h);
+    el.style.backdropFilter = 'url(#' + id + ')';
+    el.style.webkitBackdropFilter = 'url(#' + id + ')';
+  }
+
+  function init() {
+    TARGETS.forEach(function(tid){
+      const el = document.getElementById(tid);
+      if (!el) return;
+      apply(el);
+      // Rebuild when the element is shown or resized (debounced, the blob animates)
+      new ResizeObserver(function(){
+        clearTimeout(timers[tid]);
+        timers[tid] = setTimeout(function(){ apply(el); }, 150);
+      }).observe(el);
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
 })();
 </script>
 </body>
