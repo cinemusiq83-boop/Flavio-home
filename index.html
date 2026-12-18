@@ -16394,5 +16394,33 @@ function imageDataToDataURL(imageData) {
   else setTimeout(initPlace,60);
 })();
 </script>
+<style id="bnClearGlass">
+/* Verre beaucoup plus transparent (comme les apps iOS 26) : on voit nettement le contenu derrière,
+   très léger flou, pas d'éclaircissement. Même réglage que la démo : flou ≈ 0.5, saturation 1.3. */
+@media(max-width:768px){
+  #bottomNavMobile.lg-glass,
+  html body.has-bottom-nav .bn-search-btn,
+  html body .mss-bottombar .mss-home-btn,
+  html body .mss-bottombar .mss-searchbar{
+    background:rgba(255,255,255,0.012) !important;
+    -webkit-backdrop-filter:blur(1px) saturate(1.3) !important;
+    backdrop-filter:blur(1px) saturate(1.3) !important;
+    border:1px solid rgba(255,255,255,0.20) !important;
+    box-shadow:
+      inset 0 1px 1px rgba(255,255,255,0.40),
+      inset 0 -1px 1px rgba(255,255,255,0.10),
+      0 8px 24px rgba(0,0,0,0.16) !important;
+  }
+  /* voile de reflet plus discret */
+  #bottomNavMobile.lg-glass::before,
+  .mss-bottombar .mss-searchbar.lg-glass::before{
+    background:linear-gradient(135deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0) 38%, rgba(255,255,255,0.03) 100%) !important;
+  }
+  /* lisibilité des icônes sur fond clair, sans fond opaque */
+  #bottomNavMobile > .bn-item svg,
+  #bottomNavMobile > .bn-item img{ filter:drop-shadow(0 1px 1.5px rgba(0,0,0,0.28)); }
+  #bottomNavMobile > .bn-item span{ text-shadow:0 1px 2px rgba(0,0,0,0.32); }
+}
+</style>
 </body>
 </html>
