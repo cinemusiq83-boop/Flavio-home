@@ -1989,6 +1989,7 @@ body.tv-mode .player-overlay.open .mobile-ep-ui { display:none !important; }
     </button>
     <div class="nav-links" id="navLinks">
       <a class="active" data-tab="accueil" onclick="showTab('accueil',this);closeBurger()">Accueil</a>
+      <a data-tab="joyeuses" onclick="openJoyeuses(this);closeBurger()">Joyeuses Fêtes</a>
       <a data-tab="tv" onclick="showTab('tv',this);closeBurger()">TV En direct</a>
       <a data-tab="chaines" onclick="showTab('chaines',this);closeBurger()">Chaînes</a>
       <a data-tab="maliste" onclick="showTab('maliste',this);closeBurger()">Ma Liste</a>
@@ -5698,6 +5699,56 @@ const filmMeta = {
   logo:"https://thumb.canalplus.pro/http/unsafe/760x428/filters:quality(80)/canalplus-cdn.canal-plus.io/p1/unit/31652182/canal-ouah/TITLELOGO/myCANAL_Logo_Fiche_Programme_1920x1080-DeI2",
   backdrop:"https://thumb.canalplus.pro/http/unsafe/2880x1620/filters:quality(80)/canalplus-cdn.canal-plus.io/p1/unit/31652182/canal-ouah/STD169/myCANAL_16x9_MEA_1920x1080-3vSu"
 },
+1101:{
+  desc:"Amoureuse de son patron et toujours en quête du prince charmant, une trentenaire célibataire tente de maigrir, de moins fumer et d'échapper à sa mère.",
+  director:"Sharon Maguire",
+  cast:"Renée Zellweger, Colin Firth, Hugh Grant",
+  year:"2001",
+  duration:"1h37",
+  country:"Royaume-Uni, France, États-Unis",
+  logo:"https://thumb.canalplus.pro/http/unsafe/760x428/filters:quality(80)/img-hapi.canalplus.pro:80/ServiceImage/ImageID/112879541",
+  backdrop:"https://thumb.canalplus.pro/http/unsafe/2880x1620/filters:quality(80)/img-hapi.canalplus.pro:80/ServiceImage/ImageID/112879537"
+},
+1103:{
+  desc:"Afin d'être enfin tranquille pendant les fêtes de fin d'année, une créature verte décide de voler Noël et de prendre la place du Père Noël.",
+  director:"Yarrow Cheney, Scott Mosier",
+  cast:"",
+  year:"2018",
+  duration:"1h25",
+  country:"France, Japon, États-Unis",
+  logo:"",
+  backdrop:"https://thumb.canalplus.pro/http/unsafe/2880x1620/filters:quality(80)/img-hapi.canalplus.pro:80/ServiceImage/ImageID/85513101"
+},
+1104:{
+  desc:"Dans un pays de contes de fées, un affreux monstre, jaloux du bonheur des autres, décide de se venger d'eux en sabotant les réjouissances de Noël.",
+  director:"Ron Howard",
+  cast:"Jim Carrey, Josh Ryan Evans, Taylor Momsen",
+  year:"2000",
+  duration:"1h44",
+  country:"États-Unis, Allemagne",
+  logo:"https://thumb.canalplus.pro/http/unsafe/760x428/filters:quality(80)/img-hapi.canalplus.pro:80/ServiceImage/ImageID/117504040",
+  backdrop:"https://thumb.canalplus.pro/http/unsafe/2880x1620/filters:quality(80)/img-hapi.canalplus.pro:80/ServiceImage/ImageID/117504039"
+},
+1105:{
+  desc:"La fabuleuse histoire du jeune Willy Wonka, magicien et créateur de chocolat, bouillonnant d'idées et déterminé à changer le monde.",
+  director:"Paul King",
+  cast:"Timothée Chalamet, Calah Lane, Keegan-Michael Key",
+  year:"2023",
+  duration:"1h51",
+  country:"Royaume-Uni",
+  logo:"https://images.cdn.prd.api.discomax.com/iSy-P/P4l_ffTT97O7uKRIQ.png?w=1000&f=webp",
+  backdrop:"https://images.cdn.prd.api.discomax.com/BJmNR/hl-qum00KfjD8dSOA.jpeg?w=2800&f=webp"
+},
+1106:{
+  desc:"Les plus belles histoires et chansons des grands classiques Disney : Mickey il était une fois Noël (« Vive le vent », « La la la la la », « Nous vous souhaitons un Joyeux Noël »), Mélodie cocktail (« C'est un souvenir de décembre »), Bambi (« Bambi sur la glace », clip vidéo), Les Trois Caballeros (« Pablo, le pingouin à sang froid »), Merlin l'enchanteur (« Moustique retire l'épée de l'enclume »), La Belle et la Bête : Noël enchanté (« Tant qu'il y aura Noël »), La cigale et la fourmi, Tends la patte.",
+  director:"",
+  cast:"",
+  year:"2003",
+  duration:"1h11",
+  country:"États-Unis",
+  logo:"",
+  backdrop:"https://media.themoviedb.org/t/p/w780/xliRs5hYuxzSpu3QTByk2XYKkgR.jpg"
+},
 1092:{
   desc:"Plus de trente ans après le dernier numéro du Top 50, mythique émission musicale animée par Marc Toesca, des archives permettent de réécouter les tubes des années 80.",
   director:"",
@@ -5893,6 +5944,11 @@ const allContent = [
   {id:947,title:"The Mandalorian And Grogu",genre:"Star Wars",type:"film",thumb:"https://files.catbox.moe/oloxah.jpg",backdrop:"https://media.pathe.fr/news/common/backdrop/262638/lg/1/diable-prada-2.jpg",src:"https://files.catbox.moe/c2wk0s.m3u",embed:true,hero:true},
   {id:931,title:"Le Diable S'Habille En Prada 2",genre:"Comedie",type:"film",thumb:"https://files.catbox.moe/n5n0wa.jpg",backdrop:"https://media.pathe.fr/news/common/backdrop/262638/lg/1/diable-prada-2.jpg",src:"https://free.finepulfe.xyz/movies/1314481-lijui/720p/playlist.m3u8",embed:true,hero:true},
   {id:896,title:"Michael",genre:"Biopic",type:"film",thumb:"https://images.justwatch.com/poster/343089542/s718/michael-2025-0.jpg",backdrop:"https://thumb.canalplus.pro/http/unsafe/2880x1620/filters:quality(80)/canalplus-cdn.canal-plus.io/p1/unit/41603536/canal-ouah/STD169/MICHAEL_myCANAL_16x9_MEA_1920x1080_jpg80_-vk1p",src:"https://files.catbox.moe/3y7uot.m3u",embed:true,hero:true},
+  {id:1101,title:"Le Journal De Bridget Jones",genre:"Romance",type:"film",thumb:"https://images.justwatch.com/poster/336782891/s718/le-journal-de-bridget-jones.jpg",backdrop:"https://thumb.canalplus.pro/http/unsafe/2880x1620/filters:quality(80)/img-hapi.canalplus.pro:80/ServiceImage/ImageID/112879537",src:"https://files.catbox.moe/nrt0zk.m3u",embed:true,hero:true},
+  {id:1103,title:"Le Grinch",genre:"Animation",type:"film",thumb:"https://images.justwatch.com/poster/85681857/s718/le-grinch-2018.jpg",backdrop:"https://thumb.canalplus.pro/http/unsafe/2880x1620/filters:quality(80)/img-hapi.canalplus.pro:80/ServiceImage/ImageID/85513101",src:"https://files.catbox.moe/6x38ys.m3u",embed:true,hero:true},
+  {id:1104,title:"Le Grinch (2000)",genre:"Comedie",type:"film",thumb:"https://m.media-amazon.com/images/S/pv-target-images/d5784b86740fbc066fdb1802d680d600b00b8a87ea47ddd362fdb539088be575._UR2000,3000_CLs%7C2000,3000%7C/G/bundle/BottomRightCardGradient2x3.png,/G/01/digital/video/merch/subs/channel-id/amzn1-dv-channel-b3f37c55-59d4-46fc-872a-cbcc430b45b4/logos/channels-logo-white-stacked.png%7C0,0,2000,3000+0,0,2000,3000+1463,2798,450,115_kvad90d4ad690f8dcb665cd45077a47704_.jpg",backdrop:"https://thumb.canalplus.pro/http/unsafe/2880x1620/filters:quality(80)/img-hapi.canalplus.pro:80/ServiceImage/ImageID/117504039",src:"https://files.catbox.moe/4vvgn5.m3u",embed:true,hero:true},
+  {id:1105,title:"Wonka",genre:"Famille",type:"film",thumb:"https://images.justwatch.com/poster/309486652/s718/wonka.jpg",backdrop:"https://images.cdn.prd.api.discomax.com/BJmNR/hl-qum00KfjD8dSOA.jpeg?w=2800&f=webp",src:"https://files.catbox.moe/egqz0j.m3u",embed:true,hero:true},
+  {id:1106,title:"Mickey Noel Sous La Neige",genre:"Animation",type:"film",thumb:"https://image.tmdb.org/t/p/original/qCmfAPuEmbJmx5Y1qubbtHMHjz0.jpg",backdrop:"https://media.themoviedb.org/t/p/w780/xliRs5hYuxzSpu3QTByk2XYKkgR.jpg",src:"https://free.finepulfe.xyz/animes/movie/260787/premium-4h2pyu/master.m3u8",embed:true,hero:true},
   {id:1090,title:"Midnight Express",genre:"Action",type:"film",thumb:"https://image.tmdb.org/t/p/w500/55mN5uGqh3cSJhWatdkpLhBvgN6.jpg",backdrop:"https://media.pathe.fr/news/common/backdrop/262638/lg/1/diable-prada-2.jpg",src:"https://files.catbox.moe/485sic.m3u",embed:true,hero:true},
   {id:1087,title:"Le Parrain 2",genre:"Action",type:"film",thumb:"https://wwwimage-intl.pplusstatic.com/thumbnails/photos/w400-q80/movie_asset/27/04/05/movie_asset_92e622dc-a227-4ff1-8212-95a4c9cc746c.jpg?format=webp",backdrop:"https://media.pathe.fr/news/common/backdrop/262638/lg/1/diable-prada-2.jpg",src:"https://files.catbox.moe/c4w39j.m3u",embed:true,hero:true},
   {id:1088,title:"Le Parrain Epilogue La Mort De Michael Corleone",genre:"Action",type:"film",thumb:"https://wwwimage-intl.pplusstatic.com/thumbnails/photos/w400-q80/movie_asset/14/98/40/movie_asset_c2e6af38-96f2-4e5b-912c-3f6ff9bcc32e.jpg?format=webp",backdrop:"https://media.pathe.fr/news/common/backdrop/262638/lg/1/diable-prada-2.jpg",src:"https://files.catbox.moe/3zlxr1.m3u",embed:true,hero:true},
@@ -11719,6 +11775,8 @@ function loadMedia(frame,src,isEmbed){
 // ══════════════════════════════════════════
 // Table des bandes-annonces : id_film → YouTube video ID
 const trailerMap = {
+  1105: 'eglhzwE8NUo', // Wonka
+  1103: 'uSmnMc8zawg', // Le Grinch
   // ── Films & Comédies ──────────────────────────────────────────
   0:   'Zegl3vxOPjM', // Avatar: De Feu et De Cendres
   1:   'sdPlkUZE98I', // Les 4 Fantastiques: Premiers Pas
@@ -11989,6 +12047,10 @@ function getTrailerYtId(filmId) {
 //  pour activer l'effet sur d'autres fiches. Les deux formats sont détectés automatiquement.
 // ══════════════════════════════════════════
 const filmBgVideoMap = {
+  1105: 'https://replay-dshclear1-aka-canalplus.akamaized.net/wal/dash/clear/wildmoka/maxtrailerswildmoka/wildmoka.com_71823473458/01M9AWNV1ZERA1X5661GSWPCG2/w1_v_avcvbr_10_720_1280_0_2400.mp4',
+  1104: 'https://tvod-dshclear1-aka-canalplus.akamaized.net/wal/dash/clear/mvs/canalplay/canalplay.com_10803_BA/01KGQ1MG7GDYQCT754DBSDCKEX/w1_v_avcvbr_0_540_960_0_1500.mp4',
+  1103: 'https://tvod-dshclear1-aka-canalplus.akamaized.net/wal/dash/clear/mvs/canalplay/canalplay.com_90235_BA/01JNQXHVNEZQ9E1VJG8EX0T9KN/w1_v_avc_10_720_1280_0_3400.mp4',
+  1101: 'https://tvod-dshclear1-aka-canalplus.akamaized.net/wal/dash/clear/mvs/canalplay/canalplay.com_3296_BA/01KFGE3QASYY1Z1B89P69XWAMK/w1_v_avcvbr_10_720_1280_0_2400.mp4',
 1095: 'https://replay-dshclear1-aka-canalplus.akamaized.net/wal/dash/clear/wildmoka/netflixtrailerswildmoka/wildmoka.com_70957392938/01M7AS42BKMHB31866CGQJN70Z/w1_v_avcvbr_20_1080_1920_0_3500.mp4', // Quasimodo L'Ame De Paris
 1094: 'https://tvod-dshclear1-aka-canalplus.akamaized.net/wal/dash/clear/mvs/canalplay/canalplay.com_158003_BA/01M70D6PM7EQJVN45NKQGAQBDP/w1_v_avcvbr_10_720_1280_0_2400.mp4', // De La Comedie Française
 1093: 'https://replay-dshclear1-aka-canalplus.akamaized.net/wal/dash/clear/canalplus/canalplus/ANT_1273353_878_CPSV/01M7T5R1HE7H1GK918CZMX38E8/w1_v_avcvbr_10_720_1280_0_2400.mp4', // Michael Le Meilleur de Jackson
@@ -12274,6 +12336,10 @@ const filmBgVideoMap = {
 // Les flux TVOD sont souvent vidéo seule : l'audio est un second fichier, lu en parallèle et resynchronisé sur la vidéo.
 // Ajoutez ici : id du film → url du fichier audio (.mp4 / .m4a).
 const filmBgAudioMap = {
+  1105: 'https://replay-dshclear1-aka-canalplus.akamaized.net/wal/dash/clear/wildmoka/maxtrailerswildmoka/wildmoka.com_71823473458/01M9AWNV1ZERA1X5661GSWPCG2/w1_a_aac_0_fra_0_1_64.mp4',
+  1104: 'https://tvod-dshclear1-aka-canalplus.akamaized.net/wal/dash/clear/mvs/canalplay/canalplay.com_10803_BA/01KGQ1MG7GDYQCT754DBSDCKEX/w1_a_aac_0_fra_0_0_64.mp4',
+  1103: 'https://tvod-dshclear1-aka-canalplus.akamaized.net/wal/dash/clear/mvs/canalplay/canalplay.com_90235_BA/01JNQXHVNEZQ9E1VJG8EX0T9KN/w1_a_aac_0_fra_0_0_128.mp4',
+  1101: 'https://tvod-dshclear1-aka-canalplus.akamaized.net/wal/dash/clear/mvs/canalplay/canalplay.com_3296_BA/01KFGE3QASYY1Z1B89P69XWAMK/w1_a_aac_0_eng_0_1_128.mp4',
   1095: 'https://replay-dshclear1-aka-canalplus.akamaized.net/wal/dash/clear/wildmoka/netflixtrailerswildmoka/wildmoka.com_70957392938/01M7AS42BKMHB31866CGQJN70Z/w1_a_aac_0_fra_0_1_128.mp4', // Quasimodo L'Ame De Paris
   1094: 'https://tvod-dshclear1-aka-canalplus.akamaized.net/wal/dash/clear/mvs/canalplay/canalplay.com_158003_BA/01M70D6PM7EQJVN45NKQGAQBDP/w1_a_aac_0_fra_0_1_128.mp4', // De La Comedie Française
   1093: 'https://replay-dshclear1-aka-canalplus.akamaized.net/wal/dash/clear/canalplus/canalplus/ANT_1273353_878_CPSV/01M7T5R1HE7H1GK918CZMX38E8/w1_a_aac_0_fra_0_1_64.mp4', // Michael Le Meilleur de Jackson
@@ -13993,10 +14059,85 @@ function closePlatformPage() {
   const heroVid = document.getElementById('platformHeroVideo');
   heroVid.pause();
   heroVid.src = '';
+  heroVid.loop = true;
+  heroVid.onended = null;
+  heroVid.style.opacity = '';
+  heroVid.style.transition = '';
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  const accBtn = document.querySelector('.nav-links a[data-tab="accueil"]');
+  if(accBtn) accBtn.classList.add('active');
   document.getElementById('platformHeroBgFallback').style.background = '';
   document.getElementById('platformScreen').style.display = 'none';
   document.getElementById('homeScreen').style.display = 'flex';
   leavePlatform();
+}
+
+// ══════════════════════════════════════════
+//  PAGE JOYEUSES FÊTES (entre Accueil et TV)
+//  Fond vidéo, puis fondu vers l'image de fond, avec le logo.
+// ══════════════════════════════════════════
+const joyeusesPage = {
+  video: 'https://vod-bgc-eu-west-1.media.dssott.com/ps01/disney/bgui/2026/11/23/1795455987-happy-holidays.mp4',
+  image: 'https://disney.images.edge.bamgrid.com/ripcut-delivery/v2/variant/disney/269266BC5355B81D4016FB8C60A5DA48CAD4BBE1E3F4D876FB248440EB15FB34/compose?format=webp&width=2880',
+  logo:  'https://disney.images.edge.bamgrid.com/ripcut-delivery/v2/variant/disney/69ECCF48117081983FC9FD4FE592A7639E809BC5479C84BAA4A3B3C43DE85C27/compose?format=webp&width=800',
+  // Films de fin d'année (ids du catalogue)
+  ids: [604, 612, 1101, 1054, 993, 809, 1103, 1104, 1105, 812, 963, 39, 1106],
+  // Tous les films et séries Disney et Pixar, ajoutés automatiquement
+  genres: ['Disney', 'Pixar']
+};
+
+function openJoyeuses(el){
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  if(el) el.classList.add('active');
+  openJoyeusesPage();
+}
+
+function openJoyeusesPage(){
+  document.getElementById('homeScreen').style.display = 'none';
+  const ps = document.getElementById('platformScreen');
+  ps.style.display = 'flex';
+
+  // Image de fond (affichée sous la vidéo, qui s'efface pour la révéler)
+  const heroBgEl = document.getElementById('platformHeroBgFallback');
+  heroBgEl.style.background = "url('" + joyeusesPage.image + "') center/cover no-repeat";
+
+  // Logo
+  const heroLogoEl = document.getElementById('platformHeroLogo');
+  heroLogoEl.src = joyeusesPage.logo;
+  heroLogoEl.style.display = 'block';
+  heroLogoEl.style.maxHeight = '140px';
+  heroLogoEl.style.maxWidth = '420px';
+
+  // Vidéo : jouée une fois, puis fondu vers l'image
+  const heroVid = document.getElementById('platformHeroVideo');
+  heroVid.loop = false;
+  heroVid.style.display = 'block';
+  heroVid.style.transition = 'opacity 1.5s ease';
+  heroVid.style.opacity = '1';
+  heroVid.onended = () => { heroVid.style.opacity = '0'; };
+  heroVid.src = joyeusesPage.video;
+  heroVid.load();
+  heroVid.play().catch(()=>{});
+
+  // Contenu
+  const area = document.getElementById('platformContentArea');
+  area.innerHTML = '';
+  const ids = new Set(joyeusesPage.ids);
+  const rowFetes = allContent.filter(m => ids.has(m.id));
+  const rowDisney = allContent.filter(m => !ids.has(m.id) && joyeusesPage.genres.includes(m.genre));
+
+  function makeRow(title, items){
+    if(!items.length) return;
+    const sec = document.createElement('div');
+    sec.className = 'catalog-section';
+    sec.innerHTML = `<div class="section-header"><div class="section-title">${title}</div><div class="section-line"></div></div><div class="cards-row"></div>`;
+    area.appendChild(sec);
+    const row = sec.querySelector('.cards-row');
+    items.forEach(m => row.appendChild(createCard(m)));
+  }
+  makeRow('Joyeuses Fêtes', rowFetes);
+  makeRow('Univers Disney & Pixar', rowDisney);
+  ps.scrollTo(0, 0);
 }
 </script>
 <!-- ═══ BOTTOM NAV (app mobile uniquement, style Netflix) ═══ -->
@@ -14006,6 +14147,11 @@ function closePlatformPage() {
     <svg class="bn-icon-default" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5 12 4l8.5 6.5"/><path d="M5.5 9.5V19a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.5"/></svg>
     <svg class="bn-icon-active" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.2 3 10.5V20a1 1 0 0 0 1 1h5.5v-6.5h5V21H19a1 1 0 0 0 1-1v-9.5L12 3.2Z"/></svg>
     <span>Accueil</span>
+  </button>
+  <button class="bn-item" data-bn="joyeuses" onclick="bnGoJoyeuses()">
+    <svg class="bn-icon-default" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.5v19M3.6 7.25l16.8 9.5M3.6 16.75l16.8-9.5"/><path d="M9.5 4 12 6l2.5-2M9.5 20l2.5-2 2.5 2"/></svg>
+    <svg class="bn-icon-active" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 2.5v19M3.6 7.25l16.8 9.5M3.6 16.75l16.8-9.5"/><path d="M9.5 4 12 6l2.5-2M9.5 20l2.5-2 2.5 2"/></svg>
+    <span>Fêtes</span>
   </button>
   <button class="bn-item" data-bn="tv" onclick="bnGoTV()">
     <svg class="bn-icon-default" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="1.5"/><path d="M8 3l4 3 4-3"/></svg>
@@ -14072,6 +14218,14 @@ function bnSetActive(name){
   if(el) el.classList.add('active');
   if(el && el !== prev) bnShowBlob(650);   // nouvel onglet choisi → la bulle apparaît, glisse, puis disparaît
   bnMoveLiquidBlob(el); // fonction définie tout en bas du fichier (bloc Liquid Glass)
+}
+function bnGoJoyeuses(){
+  const ps = document.getElementById('platformScreen');
+  if(ps && ps.style.display !== 'none') closePlatformPage();
+  if(document.getElementById('mobileSearchScreen').classList.contains('open')) closeMobileSearch();
+  bnSetActive('joyeuses');
+  openJoyeuses(null);
+  window.scrollTo({top:0,behavior:'smooth'});
 }
 function bnGoAccueil(){
   const ps = document.getElementById('platformScreen');
