@@ -14140,7 +14140,7 @@ function openJoyeusesPage(){
   <div class="bn-liquid-blob" id="bnLiquidBlob"></div>
   <button class="bn-item active" data-bn="accueil" onclick="bnGoAccueil()">
     <svg class="bn-icon-default" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5 12 4l8.5 6.5"/><path d="M5.5 9.5V19a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.5"/></svg>
-    <svg class="bn-icon-active" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.2 3 10.5V20a1 1 0 0 0 1 1h5.5v-6.5h5V21H19a1 1 0 0 0 1-1v-9.5L12 3.2Z"/></svg>
+    <svg class="bn-icon-active" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5 12 4l8.5 6.5"/><path d="M5.5 9.5V19a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.5"/></svg>
     <span>Accueil</span>
   </button>
   <button class="bn-item" data-bn="joyeuses" onclick="bnGoJoyeuses()">
@@ -16487,6 +16487,29 @@ function imageDataToDataURL(imageData) {
   #bottomNavMobile > .bn-item svg,
   #bottomNavMobile > .bn-item img{ filter:drop-shadow(0 1px 1.5px rgba(0,0,0,0.28)); }
   #bottomNavMobile > .bn-item span{ text-shadow:0 1px 2px rgba(0,0,0,0.32); }
+}
+</style>
+
+<style id="bnActivePillStyle">
+/* ── Onglet actif au repos : capsule transparente avec bordures visibles (sans liquid glass : ni loupe, ni flou, ni reflets irisés).
+      Le liquid glass n'apparaît que pendant un changement de page / un glissement. ── */
+@media(max-width:768px){
+  html body #bottomNavMobile > #bnLiquidBlob:not(.bn-act):not(.lens-moving):not(.bn-dragging){
+    opacity:0 !important; visibility:hidden !important;
+  }
+  html body #bottomNavMobile > .bn-item.active{ color:#ff4d6a !important; }
+  html body #bottomNavMobile > .bn-item.active::before{
+    content:""; position:absolute; z-index:-1; inset:3px 2px;
+    border-radius:26px; pointer-events:none;
+    background:rgba(255,255,255,0.03);
+    border:1px solid rgba(255,255,255,0.16);
+    box-shadow:
+      inset 0 1px 1px rgba(255,255,255,0.30),
+      inset 0 0 14px rgba(0,0,0,0.32),
+      inset 0 -1px 2px rgba(0,0,0,0.25);
+  }
+  /* pas de capsule sur la copie vue à travers la loupe */
+  html body #bottomNavMobile .bn-lens-inner .bn-item.active::before{ display:none; }
 }
 </style>
 </body>
