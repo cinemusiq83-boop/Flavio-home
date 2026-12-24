@@ -8085,6 +8085,11 @@ const tvChannels = [
     ,{id:"674",name:"Nostalgie 70",cat:"Radio",logo:"https://img.nrj.fr/DrbP1qDfJz8ToFg7KCtUXkrO79A=/235x235/smart/https%3A%2F%2Fplayers.nrjaudio.fm%2Flive-metadata%2Fplayer%2Fimg%2Fplayer-files%2Fnosta%2Flogos%2F640x640%2Fnostalgie-70-1400x1400.jpg",src:"https://streaming.nrjaudio.fm/ouvtu2oarp52"}
     ,{id:"675",name:"Nostalgie 90",cat:"Radio",logo:"https://img.nrj.fr/kV9VxQ3vRlT44iIRJ9sf1ujSKmw=/235x235/smart/https%3A%2F%2Fplayers.nrjaudio.fm%2Flive-metadata%2Fplayer%2Fimg%2Fplayer-files%2Fnosta%2Flogos%2F640x640%2Fnostalgie-90-1400x1400.png",src:"https://streaming.nrjaudio.fm/ousg2xm4z85f"}
     ,{id:"676",name:"Nostalgie Live",cat:"Radio",logo:"https://img.nrj.fr/EqJ3EmMgoD0ZmjM1oMPeR9iO30E=/235x235/smart/https%3A%2F%2Fplayers.nrjaudio.fm%2Flive-metadata%2Fplayer%2Fimg%2Fplayer-files%2Fnosta%2Flogos%2F640x640%2Fnostalgie-live-1400-1400.jpg",src:"https://streaming.nrjaudio.fm/ou8fodgk7oiu"}
+    ,{id:"677",name:"Nostalgie Noël",cat:"Radio",logo:"https://img.nrj.fr/IkQquAb3Vh2_cslNlSqVXHe5WAs=/235x235/smart/https%3A%2F%2Fplayers.nrjaudio.fm%2Flive-metadata%2Fplayer%2Fimg%2Fplayer-files%2Fnosta%2Flogos%2F640x640%2Fnostalgie-noel-1400x1400.jpg",src:"https://streaming.nrjaudio.fm/oudny52h9r57"}
+    ,{id:"678",name:"Nostalgie Noël 80",cat:"Radio",logo:"https://img.nrj.fr/QAehenVEweGAVyI4PeAAF7Dc8Eo=/235x235/smart/https%3A%2F%2Fplayers.nrjaudio.fm%2Flive-metadata%2Fplayer%2Fimg%2Fplayer-files%2Fnosta%2Flogos%2F640x640%2FNOSTA-WR_NOEL-80.jpg",src:"https://streaming.nrjaudio.fm/oumofa8fnozc"}
+    ,{id:"679",name:"NRJ Noël",cat:"Radio",logo:"https://img.nrj.fr/XdsVJkxk77SJ6_2eh4OwkQQzb5o=/215x215/smart/https%3A%2F%2Fplayers.nrjaudio.fm%2Flive-metadata%2Fplayer%2Fimg%2Fplayer-files%2Fnrj%2Flogos%2F640x640%2Fnrj-noel-1400x1400.jpg",src:"https://streaming.nrjaudio.fm/ougftcrb92oc"}
+    ,{id:"680",name:"NRJ Christmas Hits",cat:"Radio",logo:"https://img.nrj.fr/VKLPbv79OEw9vL455y4rZ8pNT5k=/235x235/smart/https%3A%2F%2Fplayers.nrjaudio.fm%2Flive-metadata%2Fplayer%2Fimg%2Fplayer-files%2Fnrj%2Flogos%2F640x640%2Fnrj-christmas-hits-1400x1400.jpg",src:"https://streaming.nrjaudio.fm/ouar7bw2dqao"}
+    ,{id:"681",name:"NRJ Nuit De Noël",cat:"Radio",logo:"https://img.nrj.fr/6Frgk-GVwSCK5ErgZAkc3tsQ2sA=/235x235/smart/https%3A%2F%2Fplayers.nrjaudio.fm%2Flive-metadata%2Fplayer%2Fimg%2Fplayer-files%2Fnrj%2Flogos%2F640x640%2Fnrj-nuit-de-noel-1400x1400.jpg",src:"https://streaming.nrjaudio.fm/ouyk4x36zcw2"}
 ];
 
 // ══════════════════════════════════════════
@@ -9850,6 +9855,9 @@ const oqeeChannelIds = {
   "300": "https://api.oqee.net/api/v1/epg/by_channel/1318/1797336000",  // Ligue 1+ 8
   "301": "https://api.oqee.net/api/v1/epg/by_channel/1324/1797336000",  // Ligue 1+ 9
   "302": "https://api.oqee.net/api/v1/epg/by_channel/1323/1797336000",  // Ligue 1+ 10
+  "59": "https://api.oqee.net/api/v1/epg/by_channel/843/1797336000",  // TF1 Séries Films
+  "122": "https://api.oqee.net/api/v1/epg/by_channel/1492/1798178400",  // Seasons
+  "200": "https://api.oqee.net/api/v1/epg/by_channel/328/1798156800",  // Mezzo
   "182": "https://api.oqee.net/api/v1/epg/by_channel/1497/1797336000"   // Nostalgie Tubes
 };
 function oqeeParseId(v){
@@ -10221,6 +10229,11 @@ const radioEpgSources = {
   "674": { type:"nrj",           url:"https://players.nrjaudio.fm/wr_api/live/fr?act=get_plist&id_wr=32&fmt=json&sg_memory" }, // Nostalgie 70
   "675": { type:"nrj",           url:"https://players.nrjaudio.fm/wr_api/live/fr?act=get_plist&id_wr=824&fmt=json&sg_memory" }, // Nostalgie 90
   "676": { type:"nrj",           url:"https://players.nrjaudio.fm/wr_api/live/fr?act=get_plist&id_wr=2374&fmt=json&sg_memory" }, // Nostalgie Live
+  "677": { type:"nrj",           url:"https://players.nrjaudio.fm/wr_api/live/fr?act=get_plist&id_wr=482&fmt=json&sg_memory" }, // Nostalgie Noël
+  "678": { type:"nrj",           url:"https://players.nrjaudio.fm/wr_api/live/fr?act=get_plist&id_wr=2078&fmt=json&sg_memory" }, // Nostalgie Noël 80
+  "679": { type:"nrj",           url:"https://players.nrjaudio.fm/wr_api/live/fr?act=get_plist&id_wr=1285&fmt=json&sg_memory" }, // NRJ Noël
+  "680": { type:"nrj",           url:"https://players.nrjaudio.fm/wr_api/live/fr?act=get_plist&id_wr=2444&fmt=json&sg_memory" }, // NRJ Christmas Hits
+  "681": { type:"nrj",           url:"https://players.nrjaudio.fm/wr_api/live/fr?act=get_plist&id_wr=2464&fmt=json&sg_memory" }, // NRJ Nuit De Noël
   };
 
 const radioNpCache = {};
@@ -16872,5 +16885,39 @@ function imageDataToDataURL(imageData) {
   html body #bottomNavMobile .bn-lens-inner .bn-item.active::before{ display:none; }
 }
 </style>
+<style id="bnActiveBlackFix">
+/* App mobile : l'onglet actif (ex. Accueil) a un fond noir plein au lieu d'être transparent */
+@media(max-width:768px){
+  #bottomNavMobile > .bn-item.active,
+  .mobile-search-screen .mss-bottombar .mss-searchbar{
+    background:#000 !important;
+    border-radius:22px;
+  }
+}
+</style>
+<style id="bnPressZoomStyle">
+@media(max-width:768px){
+  #bottomNavMobile{
+    transition:transform .18s ease-out !important;
+    transform-origin:50% 50%;
+  }
+  #bottomNavMobile.bn-press-zoom{
+    transform:scale(1.08) !important;
+  }
+}
+</style>
+<script id="bnPressZoomScript">
+(function(){
+  const nav=document.getElementById('bottomNavMobile');
+  if(!nav) return;
+  const on=()=>nav.classList.add('bn-press-zoom');
+  const off=()=>nav.classList.remove('bn-press-zoom');
+  nav.addEventListener('pointerdown',on);
+  ['pointerup','pointercancel','pointerleave'].forEach(ev=>nav.addEventListener(ev,off));
+  nav.addEventListener('touchend',off);
+  nav.addEventListener('touchcancel',off);
+  nav.addEventListener('contextmenu',e=>e.preventDefault());
+})();
+</script>
 </body>
 </html>
