@@ -9569,8 +9569,8 @@ function heroStartVideo(film) {
   if (a && audioUrl) {
     heroAudioUrl = audioUrl;
     a.src = audioUrl;
-    heroSoundOn = true;                        // tentative de son automatique
-    heroUpdateSoundBtn(true);
+    heroSoundOn = false;                       // sans son par défaut : l'utilisateur l'active
+    heroUpdateSoundBtn(false);
     const btn = document.getElementById('heroSoundBtn');
     if (btn) btn.classList.add('show');
     heroSyncAudio(true);
