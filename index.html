@@ -326,6 +326,22 @@ body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events
 .hero-title { font-family:'Canal',sans-serif; font-size:clamp(2.2rem,5vw,4rem); font-weight:900; line-height:1.1; margin-bottom:16px; text-shadow:0 4px 30px rgba(0,0,0,0.8); display:none; }
 .hero-desc { font-size:.9rem; color:rgba(232,228,216,0.75); line-height:1.7; margin-bottom:28px; max-width:480px; }
 .hero-btns { display:flex; gap:14px; }
+
+/* ── HERO MOBILE (app) : logo seul après 2 s, vidéo TVOD + son après 4 s ── */
+.hero-bg-video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .8s ease; pointer-events:none; z-index:0; }
+.hero-bg-video.show { opacity:1; }
+.hero-sound-btn { display:none; position:absolute; right:16px; bottom:84px; width:44px; height:44px; border-radius:50%; align-items:center; justify-content:center; background:rgba(12,12,16,0.55); border:1px solid rgba(255,255,255,0.25); color:#fff; cursor:pointer; z-index:2; backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); padding:0; }
+.hero-sound-btn.show { display:flex; }
+.hero.hs-active #heroSoundBtn { visibility:hidden; }
+#heroContent .hero-badge, #heroContent .hero-desc { transition:opacity .6s ease; }
+#heroContent.hero-minimal .hero-badge, #heroContent.hero-minimal .hero-desc { opacity:0; pointer-events:none; }
+@media(max-width:768px){
+  .hero-badge, .hero-desc { display:none !important; }
+}
+@media(min-width:769px){
+  .hero-sound-btn { right:60px; }
+  .hero-badge, .hero-desc { display:none !important; }
+}
 .btn-play { display:flex; align-items:center; gap:8px; padding:13px 32px; background:var(--text); color:var(--dark); border:none; border-radius:2px; font-family:'Canal',sans-serif; font-weight:700; font-size:.85rem; letter-spacing:.1em; cursor:pointer; transition:opacity .2s; }
 .btn-play:hover { opacity:.85; }
 .btn-more { display:flex; align-items:center; gap:8px; padding:13px 28px; background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); border-radius:2px; color:var(--text); font-family:'Canal',sans-serif; font-size:.85rem; letter-spacing:.1em; cursor:pointer; transition:background .2s; }
@@ -2048,7 +2064,7 @@ body.tv-mode .player-overlay.open .mobile-ep-ui { display:none !important; }
 
   <!-- HERO -->
   <div class="hero" id="heroSection">
-    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-bg" id="heroBg"><video class="hero-bg-video" id="heroBgVideo" muted playsinline preload="none"></video></div>
     <div class="hero-content" id="heroContent">
       <div class="hero-badge">✦ Nouveauté</div>
       <img class="hero-logo-img" id="heroLogoImg" src="" alt="">
@@ -2056,10 +2072,12 @@ body.tv-mode .player-overlay.open .mobile-ep-ui { display:none !important; }
       <div class="hero-desc" id="heroDesc"></div>
       <div class="hero-btns">
         <button class="btn-play liquid-glass liquid-glass-red" onclick="playHeroFilm()">▶ Regarder</button>
-        <button class="btn-more liquid-glass" onclick="showFilmModal(heroFilm)">ℹ Plus d'infos</button>
+        <button class="btn-more liquid-glass" onclick="heroPauseForModal();showFilmModal(heroFilm)">ℹ Plus d'infos</button>
       </div>
     </div>
     <div class="hero-slideshow-bar" id="heroSlideshowBar"></div>
+    <button class="hero-sound-btn" id="heroSoundBtn" onclick="heroToggleSound()" aria-label="Activer le son"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path id="heroSoundWaves" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/><line id="heroSoundSlash" x1="2" y1="2" x2="22" y2="22"/></svg></button>
+    <audio id="heroBgAudio" preload="none"></audio>
   </div>
 
   <!-- PLATEFORMES DE STREAMING -->
@@ -8629,6 +8647,7 @@ function closeFilmModal(keepHash) {
   document.body.style.overflow = '';
   clearFilmBgVideo();
   if (keepHash !== true) pageCloseHash();
+  heroResumeAfterModal();
 }
 
 // ══════════════════════════════════════════
@@ -9324,12 +9343,17 @@ let heroSlideIndex = 0;
 let heroSlideshowTimer = null;
 let heroProgressTimer = null;
 const HERO_DURATION = 5000; // 5 secondes
+const HERO_MOBILE_SLIDES = 8;        // app mobile : jusqu'à 8 films
+const HERO_MOBILE_DURATION = 14000;  // app mobile : durée d'une affiche (ms)
+const HERO_MOBILE_MINIMAL_AT = 2000; // app mobile : après 2 s, il ne reste que le logo
+const HERO_MOBILE_VIDEO_AT = 4000;   // app mobile : après 4 s, vidéo TVOD + son
 
 function initHeroSlideshow() {
   // Onglet Séries : les 3 dernières séries ajoutées ; sinon les 3 derniers contenus ajoutés
-  heroSlides = (currentTab === 'series'
-    ? allContent.filter(m => m.type === 'serie')
-    : allContent).slice(0, 3);
+  const pool = currentTab === 'series' ? allContent.filter(m => m.type === 'serie') : allContent;
+  // Uniquement les films avec bande-annonce TVOD (l'affiche suit la durée de la vidéo), 8 maximum
+  heroSlides = pool.filter(heroHasTrailer).slice(0, HERO_MOBILE_SLIDES);
+  if (!heroSlides.length) heroSlides = pool.slice(0, 1);
   heroFilm = heroSlides[0];
   heroSlideIndex = 0;
   buildSlideshowDots();
@@ -9347,6 +9371,7 @@ function setHeroSlide(idx, instant) {
   const film = heroSlides[idx];
   if (!film) return;
   heroFilm = film;
+  heroResetMobileState();
 
   const meta = filmMeta[film.id] || {};
   const backdropUrl = getBackdropFor(film, meta);
@@ -9408,6 +9433,9 @@ function applyHeroLogo(logoEl, titleEl, logoUrl, title) {
 
 function startSlideshowTimer() {
   clearSlideshowTimers();
+  // Pas de minuteur : l'affiche change à la fin de la bande-annonce
+  heroScheduleMobileSteps(heroSlides[heroSlideIndex]);
+  return;
   // Animate current dot fill
   const fill = document.getElementById('hero-fill-'+heroSlideIndex);
   if (fill) {
@@ -9415,7 +9443,7 @@ function startSlideshowTimer() {
     fill.style.width = '0%';
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
-        fill.style.transition = `width ${HERO_DURATION}ms linear`;
+        fill.style.transition = `width ${heroSlideDuration()}ms linear`;
         fill.style.width = '100%';
       });
     });
@@ -9423,10 +9451,12 @@ function startSlideshowTimer() {
   heroSlideshowTimer = setTimeout(() => {
     const next = (heroSlideIndex + 1) % heroSlides.length;
     goToHeroSlide(next);
-  }, HERO_DURATION);
+  }, heroSlideDuration());
+  heroScheduleMobileSteps(heroSlides[heroSlideIndex]);
 }
 
 function clearSlideshowTimers() {
+  heroResetMobileState();
   if (heroSlideshowTimer) { clearTimeout(heroSlideshowTimer); heroSlideshowTimer = null; }
   if (heroProgressTimer) { clearInterval(heroProgressTimer); heroProgressTimer = null; }
 }
@@ -9443,7 +9473,174 @@ function setHero(){
   initHeroSlideshow();
 }
 
-function playHeroFilm(){showFilmModal(heroFilm);}
+// ══════════════════════════════════════════
+//  HERO MOBILE (app) — séquence par affiche :
+//  0 s  : affiche + logo + boutons (ni description ni « Nouveauté »)
+//  2 s  : il ne reste que le logo
+//  4 s  : vidéo TVOD Canal + son (si le film a un lien TVOD)
+//  14 s : affiche suivante
+// ══════════════════════════════════════════
+let heroMinimalTimer = null;
+let heroVideoTimer = null;
+let heroSoundOn = false;
+let heroAudioUrl = '';
+let heroPausedForModal = false;
+
+function heroHasTrailer(m) {
+  const url = m ? getFilmBgVideoUrl(m.id) : null;
+  return !!url && !extractYouTubeId(url);
+}
+
+function heroNextSlide() {
+  if (heroSlides.length < 2) return;
+  goToHeroSlide((heroSlideIndex + 1) % heroSlides.length);
+}
+
+function heroSlideDuration() { return isMobileApp() ? HERO_MOBILE_DURATION : HERO_DURATION; }
+
+function heroScheduleMobileSteps(film) {
+  if (!film) return;
+  heroMinimalTimer = setTimeout(() => {
+    heroMinimalTimer = null;
+    const c = document.getElementById('heroContent');
+    if (c) c.classList.add('hero-minimal');
+  }, HERO_MOBILE_MINIMAL_AT);
+  heroVideoTimer = setTimeout(() => {
+    heroVideoTimer = null;
+    heroStartVideo(film);
+  }, HERO_MOBILE_VIDEO_AT);
+}
+
+function heroUpdateSoundBtn(on) {
+  const waves = document.getElementById('heroSoundWaves');
+  const slash = document.getElementById('heroSoundSlash');
+  const btn = document.getElementById('heroSoundBtn');
+  if (waves) waves.style.display = on ? '' : 'none';
+  if (slash) slash.style.display = on ? 'none' : '';
+  if (btn) btn.setAttribute('aria-label', on ? 'Couper le son' : 'Activer le son');
+}
+
+// Le son vient de la piste audio TVOD séparée : on la cale sur la vidéo
+function heroSyncAudio(force) {
+  const v = document.getElementById('heroBgVideo');
+  const a = document.getElementById('heroBgAudio');
+  if (!v || !a) return;
+  if (!heroSoundOn || !a.getAttribute('src') || v.paused || v.readyState < 3) {
+    if (!a.paused) a.pause();
+    return;
+  }
+  if (force || Math.abs(a.currentTime - v.currentTime) > 0.4) {
+    try { a.currentTime = v.currentTime; } catch (e) {}
+  }
+  if (a.paused) {
+    const p = a.play();
+    // Son bloqué par le navigateur : on repasse en muet, l'utilisateur peut réactiver avec le bouton
+    if (p && p.catch) p.catch(() => { heroSoundOn = false; heroUpdateSoundBtn(false); });
+  }
+}
+
+function heroStartVideo(film) {
+  if (!film) return;
+  const url = getFilmBgVideoUrl(film.id);
+  if (!url || extractYouTubeId(url)) return;   // lien TVOD mp4 uniquement
+  const v = document.getElementById('heroBgVideo');
+  const a = document.getElementById('heroBgAudio');
+  if (!v) return;
+
+  v.muted = true;
+  v.src = url;
+  v.onplaying = () => { v.classList.add('show'); heroSyncAudio(true); };
+  v.ontimeupdate = () => {
+    const f = document.getElementById('hero-fill-' + heroSlideIndex);
+    if (f && v.duration && isFinite(v.duration)) {
+      f.style.transition = 'none';
+      f.style.width = (v.currentTime / v.duration * 100) + '%';
+    }
+  };
+  v.onended = () => heroNextSlide();
+  const p = v.play();
+  if (p && p.catch) p.catch(() => {});
+
+  const audioUrl = filmBgAudioMap[film.id];
+  if (a && audioUrl) {
+    heroAudioUrl = audioUrl;
+    a.src = audioUrl;
+    heroSoundOn = true;                        // tentative de son automatique
+    heroUpdateSoundBtn(true);
+    const btn = document.getElementById('heroSoundBtn');
+    if (btn) btn.classList.add('show');
+    heroSyncAudio(true);
+  }
+}
+
+function heroStopVideo() {
+  const v = document.getElementById('heroBgVideo');
+  const a = document.getElementById('heroBgAudio');
+  if (v) {
+    v.onplaying = null;
+    v.ontimeupdate = null;
+    v.onended = null;
+    v.style.transition = 'none';               // pas de fondu de sortie sur la nouvelle affiche
+    v.classList.remove('show');
+    void v.offsetWidth;
+    v.style.transition = '';
+    if (v.hasAttribute('src')) { v.pause(); v.removeAttribute('src'); v.load(); }
+  }
+  if (a && a.hasAttribute('src')) { a.pause(); a.removeAttribute('src'); a.load(); }
+  heroSoundOn = false;
+  heroAudioUrl = '';
+  heroUpdateSoundBtn(false);
+  const btn = document.getElementById('heroSoundBtn');
+  if (btn) btn.classList.remove('show');
+}
+
+function heroResetMobileState() {
+  if (heroMinimalTimer) { clearTimeout(heroMinimalTimer); heroMinimalTimer = null; }
+  if (heroVideoTimer) { clearTimeout(heroVideoTimer); heroVideoTimer = null; }
+  heroStopVideo();
+  const c = document.getElementById('heroContent');
+  if (c) c.classList.remove('hero-minimal');
+}
+
+function heroToggleSound() {
+  const a = document.getElementById('heroBgAudio');
+  if (!a || !heroAudioUrl) return;
+  if (heroSoundOn) {
+    heroSoundOn = false;
+    a.pause();
+  } else {
+    heroSoundOn = true;
+    if (a.getAttribute('src') !== heroAudioUrl) a.src = heroAudioUrl;
+  }
+  heroUpdateSoundBtn(heroSoundOn);
+  heroSyncAudio(true);
+}
+
+// Fiche ouverte depuis le hero : on met le diaporama en pause (pas de son derrière la fiche)
+function heroPauseForModal() {
+  heroPausedForModal = true;
+  clearSlideshowTimers();
+}
+function heroResumeAfterModal() {
+  if (!heroPausedForModal) return;
+  heroPausedForModal = false;
+  const hs = document.getElementById('heroSection');
+  const po = document.getElementById('playerOverlay');
+  const playerOpen = po && po.classList.contains('open');   // lecteur ouvert : le hero reste muet
+  if (!playerOpen && currentTab === 'accueil' && hs && hs.style.display !== 'none') startSlideshowTimer();
+}
+
+(function bindHeroVideoAudio() {
+  const v = document.getElementById('heroBgVideo');
+  if (!v) return;
+  ['timeupdate', 'seeked'].forEach(ev => v.addEventListener(ev, () => heroSyncAudio(ev === 'seeked')));
+  ['pause', 'waiting', 'stalled', 'ended'].forEach(ev => v.addEventListener(ev, () => {
+    const a = document.getElementById('heroBgAudio');
+    if (a && !a.paused) a.pause();
+  }));
+})();
+
+function playHeroFilm(){ heroPauseForModal(); showFilmModal(heroFilm); }
 
 // ══════════════════════════════════════════
 //  CATALOG
